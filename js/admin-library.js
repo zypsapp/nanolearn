@@ -42,6 +42,7 @@
         genres = r[0].data; courses = r[1].data;
         $("lib-signin-card").hidden = true; $("lib-panels").hidden = false;
         render();
+        if (window.NLAdminReady) window.NLAdminReady(sb);
       });
     });
   }

@@ -237,9 +237,14 @@
   if (!form) { return; }
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    // Not connected yet: nothing is sent or saved. Say so honestly.
-    document.getElementById("fb-status").textContent =
-      "Thank you. Your feedback cannot be sent yet, because the site is not connected to our system. Please check back soon.";
+    var st = document.getElementById("fb-status");
+    var v = function (n) { var el = form.querySelector('[name="' + n + '"]:checked') || form.elements[n]; return el && el.value ? el.value : ""; };
+    var r = parseInt(v("rating"), 10);
+    st.textContent = "Sending...";
+    window.NLFeedback({ p_course: "gemini-your-day", p_rating: r >= 1 && r <= 5 ? r : null, p_recommend: v("recommend"),
+      p_helped: v("helped"), p_unclear: v("unclear"), p_change: v("change"), p_email: v("email") })
+      .then(function (res) { st.textContent = res.ok ? "Thank you. Your feedback has been sent." : "Sorry, we could not send it. Please try again later."; if (res.ok) form.reset(); })
+      .catch(function () { st.textContent = "Sorry, we could not send it. Please try again later."; });
   });
 }());
 </script>
@@ -468,5 +473,6 @@ Date shown on the page: No date shown</li></ul>
     <p><a href="../help.html#refund-policy">Refund policy</a> &middot; <a href="../help.html">Help</a></p>
   </div>
 </footer>
+<script src="../js/track.js"></script>
 </body>
 </html>

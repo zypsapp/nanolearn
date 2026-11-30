@@ -476,3 +476,11 @@ h1 { color: var(--primary); }
 .zyps-badge { margin: 0 0 var(--s3); font-size: 16px; }
 /* The NanoLearn SVG has padding around its icon: 56px tall gives a 40px icon, matching the 40px Zypsapp logo */
 .brand img { height: 56px; }
+
+/* Admin tables and daily bars */
+.table-wrap { overflow-x: auto; margin-bottom: var(--s5); }
+.admin-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.admin-table th, .admin-table td { border-bottom: 1px solid var(--divider); padding: 8px; text-align: left; vertical-align: top; }
+.admin-table th { background: var(--info-tint); color: var(--primary); }
+.spark { display: flex; align-items: flex-end; gap: 3px; height: 90px; padding: 4px 0; margin-bottom: var(--s5); }
+.spark .bar { display: block; width: 10px; background: #F19425; border-radius: 2px 2px 0 0; }

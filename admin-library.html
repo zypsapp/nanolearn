@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Library admin | NanoLearn</title>
+<title>Admin | NanoLearn</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="admin-library">
@@ -17,7 +17,7 @@
 </header>
 
 <main id="main" class="container main">
-  <h1>Library: genres, courses and schedule</h1>
+  <h1>NanoLearn admin</h1>
 
   <section id="lib-signin-card" class="card" aria-labelledby="lib-signin-heading">
     <h2 id="lib-signin-heading">Admin sign-in</h2>
@@ -49,8 +49,23 @@
   <div id="lib-panels" hidden>
     <p><button id="lib-signout" class="btn btn-secondary" type="button">Sign out</button></p>
     <p id="lib-status" class="status" role="status" aria-live="polite"></p>
+    <nav aria-label="Admin sections"><ul class="nav-list">
+      <li><a href="#analytics">Analytics</a></li><li><a href="#genres-h">Genres</a></li><li><a href="#courses-h">Courses</a></li>
+      <li><a href="#coupons">Coupons</a></li><li><a href="#licences">Licences</a></li><li><a href="#completions">Completions</a></li><li><a href="#feedback">Feedback</a></li>
+    </ul></nav>
 
-    <h2>Genres</h2>
+    <section id="analytics" aria-labelledby="an-h">
+      <h2 id="an-h">Analytics</h2>
+      <p>What people look at, preview, try to buy, buy and finish. Visitors are counted without names, emails or IP addresses.</p>
+      <div class="field"><label for="an-days">Period</label>
+        <select id="an-days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select></div>
+      <ul id="an-totals" class="card-grid" aria-label="Totals"></ul>
+      <h3>By genre</h3><div class="table-wrap"><table class="admin-table" id="an-genres"></table></div>
+      <h3>By course</h3><div class="table-wrap"><table class="admin-table" id="an-courses"></table></div>
+      <h3>Visitors per day</h3><div id="an-daily" class="spark" aria-label="Visitors per day"></div>
+    </section>
+
+    <h2 id="genres-h">Genres</h2>
     <p>Add, rename, reorder or delete genres at any time. Deleting a genre does not delete its courses.</p>
     <form id="genre-add" novalidate>
       <div class="field"><label for="genre-new">New genre name</label><input id="genre-new" type="text" autocomplete="off"></div>
@@ -58,7 +73,7 @@
     </form>
     <ul id="genre-list" class="card-list" aria-label="Genres"></ul>
 
-    <h2>Courses</h2>
+    <h2 id="courses-h">Courses</h2>
     <p>Move a course to another genre, change its status, or set the day drafting starts. Review is due 3 days later and go-live is 6 days after the drafting day. Nothing goes live until you set its status to live.</p>
     <form id="course-add" novalidate>
       <div class="field"><label for="new-course-title">New course idea (title)</label><input id="new-course-title" type="text" autocomplete="off"></div>
@@ -67,6 +82,35 @@
       <button class="btn" type="submit">Add course</button>
     </form>
     <ul id="course-table" class="card-list" aria-label="Courses"></ul>
+
+    <section id="coupons" aria-labelledby="cp-h">
+      <h2 id="cp-h">Coupons</h2>
+      <p>Each coupon gives one course. Referral coupons are created automatically once payments run; you can also make your own here.</p>
+      <form id="cp-form" novalidate>
+        <div class="field"><label for="cp-code">Code (capital letters, numbers, dashes)</label><input id="cp-code" type="text" autocomplete="off"></div>
+        <div class="field"><label for="cp-pct">Percent off</label><input id="cp-pct" type="number" min="1" max="100" value="20"></div>
+        <div class="field"><label for="cp-uses">How many times it can be used</label><input id="cp-uses" type="number" min="1" value="1"></div>
+        <div class="field"><label for="cp-exp">Expires on (optional)</label><input id="cp-exp" type="date"></div>
+        <button class="btn" type="submit">Create coupon</button>
+      </form>
+      <div class="table-wrap"><table class="admin-table" id="cp-table"></table></div>
+    </section>
+
+    <section id="licences" aria-labelledby="li-h">
+      <h2 id="li-h">Licences (orders)</h2>
+      <p>One row per course bought. Filled in by the payment server once Cashfree is connected.</p>
+      <div class="table-wrap"><table class="admin-table" id="li-table"></table></div>
+    </section>
+
+    <section id="completions" aria-labelledby="co-h">
+      <h2 id="co-h">Course completion</h2>
+      <div class="table-wrap"><table class="admin-table" id="co-table"></table></div>
+    </section>
+
+    <section id="feedback" aria-labelledby="fb-h">
+      <h2 id="fb-h">Feedback</h2>
+      <div class="table-wrap"><table class="admin-table" id="fb-table"></table></div>
+    </section>
   </div>
 </main>
 
@@ -75,6 +119,7 @@
     <p class="zyps-badge"><img src="assets/zypsapp-logo.png" alt="Zypsapp logo" height="40"> NanoLearn is a Zypsapp product.</p><p>Grievance officer: Manish. Email: connect.nanolearn@gmail.com</p></div>
 </footer>
 <script src="js/vendor/supabase.js"></script>
+<script src="js/admin-reports.js"></script>
 <script src="js/admin-library.js"></script>
 </body>
 </html>
