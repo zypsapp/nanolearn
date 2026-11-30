@@ -31,6 +31,21 @@
     <p id="lib-signin-status" class="status" role="status"></p>
   </section>
 
+  <section id="mfa-card" class="card" hidden aria-labelledby="mfa-heading">
+    <h2 id="mfa-heading">Two-factor code</h2>
+    <div id="mfa-setup" hidden>
+      <p>First time only: in Google Authenticator or Microsoft Authenticator, tap <strong>+</strong>, choose <strong>Scan a QR code</strong>, and scan this.</p>
+      <p><img id="mfa-qr" alt="QR code for your authenticator app" width="200" height="200"></p>
+      <p class="hint">Cannot scan? Choose "Enter a setup key" in the app and type: <code id="mfa-secret"></code></p>
+    </div>
+    <form id="mfa-form" novalidate>
+      <div class="field"><label for="mfa-code">6-digit code</label>
+        <input id="mfa-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></div>
+      <button class="btn btn-block" type="submit">Verify</button>
+    </form>
+    <p id="mfa-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
   <div id="lib-panels" hidden>
     <p><button id="lib-signout" class="btn btn-secondary" type="button">Sign out</button></p>
     <p id="lib-status" class="status" role="status" aria-live="polite"></p>

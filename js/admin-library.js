@@ -23,7 +23,7 @@
       .then(function (r) {
         if (r.error) { say("lib-signin-status", "Sign-in failed. Check the email and password."); return; }
         $("lib-password").value = "";
-        load();
+        mfaGate();
       });
   });
   $("lib-signout").addEventListener("click", function () {
@@ -126,5 +126,41 @@
       .then(function (r) { say("lib-status", r.error ? "Could not add (title may already exist)." : "Course added as an idea."); $("new-course-title").value = ""; load(); });
   });
 
-  sb.auth.getSession().then(function (s) { if (s.data.session) load(); });
+  // ---- Two-factor sign-in (authenticator app, TOTP) ----
+  var pendingFactor = null;
+  function mfaGate() {
+    sb.auth.mfa.getAuthenticatorAssuranceLevel().then(function (r) {
+      var d = r.data || {};
+      if (d.currentLevel === "aal2") { $("mfa-card").hidden = true; load(); return; }
+      sb.auth.mfa.listFactors().then(function (f) {
+        var totp = ((f.data && f.data.totp) || []).filter(function (x) { return x.status === "verified"; });
+        $("lib-signin-card").hidden = true; $("mfa-card").hidden = false;
+        if (totp.length) {
+          pendingFactor = totp[0].id;
+          $("mfa-setup").hidden = true;
+          say("mfa-status", "Open your authenticator app and enter the 6-digit code for NanoLearn.");
+        } else {
+          sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "NanoLearn admin " + Date.now() }).then(function (e) {
+            if (e.error) { say("mfa-status", "Could not start set-up. Refresh and try again."); return; }
+            pendingFactor = e.data.id;
+            $("mfa-qr").src = e.data.totp.qr_code;
+            $("mfa-secret").textContent = e.data.totp.secret;
+            $("mfa-setup").hidden = false;
+            say("mfa-status", "Scan the code with your authenticator app, then enter the 6-digit code it shows.");
+          });
+        }
+      });
+    });
+  }
+  $("mfa-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var code = $("mfa-code").value.replace(/\s/g, "");
+    if (!/^\d{6}$/.test(code)) { say("mfa-status", "Enter the 6-digit code."); return; }
+    sb.auth.mfa.challengeAndVerify({ factorId: pendingFactor, code: code }).then(function (r) {
+      if (r.error) { say("mfa-status", "That code did not work. Wait for a new code and try again."); return; }
+      $("mfa-code").value = ""; $("mfa-card").hidden = true; load();
+    });
+  });
+
+  sb.auth.getSession().then(function (s) { if (s.data.session) mfaGate(); });
 })();
