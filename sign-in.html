@@ -11,7 +11,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="index.html">NanoLearn</a>
+    <a class="brand" href="index.html"><img src="assets/nanolearn-logo.svg" alt="NanoLearn home" height="40"></a>
     <nav aria-label="Main">
       <ul class="nav-list">
         <li><a href="index.html">Courses</a></li>
@@ -40,6 +40,24 @@
         <p id="signin-email-error" class="field-error" hidden></p>
       </div>
 
+      <div class="field">
+        <label for="signin-mobile">Mobile number (with country code)</label>
+        <input id="signin-mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" aria-describedby="signin-mobile-hint" required>
+        <p id="signin-mobile-hint" class="hint">Used to find your country for pricing and to contact you about your purchase.</p>
+      </div>
+
+      <div class="consent">
+        <label class="check"><input type="checkbox" id="consent-notice" name="consent_notice" required> I have read the <a href="privacy.html">privacy notice</a> and agree that NanoLearn may use my email and mobile number as described in it.</label>
+        <label class="check"><input type="checkbox" id="consent-optional" name="consent_optional"> Optional: I agree that NanoLearn may use the name, age and location I give below for analytics. I can leave these blank.</label>
+      </div>
+
+      <fieldset class="optional-fields">
+        <legend>Optional details (only used if you tick the box above)</legend>
+        <div class="field"><label for="signin-name">Name</label><input id="signin-name" name="name" type="text" autocomplete="name"></div>
+        <div class="field"><label for="signin-age">Age</label><input id="signin-age" name="age" type="number" min="1" max="120" inputmode="numeric"></div>
+        <div class="field"><label for="signin-location">Location (city or state)</label><input id="signin-location" name="location" type="text" autocomplete="address-level2"></div>
+      </fieldset>
+
       <button id="send-code" class="btn btn-block" type="submit">Send code</button>
     </form>
 
@@ -66,8 +84,8 @@
 <footer class="site-footer">
 <p class="zyps-badge"><img src="assets/zypsapp-logo.png" alt="Zypsapp logo" width="28" height="28"> NanoLearn is a Zypsapp product.</p>
   <div class="container">
-    <p>Grievance officer: Manish. Email: [GRIEVANCE_EMAIL]</p>
-    <p><a href="help.html#refund-policy">Refund policy</a> &middot; <a href="help.html">Help</a></p>
+    <p>Grievance officer: Manish. Email: connect.nanolearn@gmail.com</p>
+    <p><a href="help.html#refund-policy">Refund policy</a> &middot; <a href="help.html">Help</a> &middot; <a href="privacy.html">Privacy notice</a></p>
   </div>
 </footer>
 <script src="js/app.js" defer></script>

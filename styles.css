@@ -453,3 +453,18 @@ details > :not(summary) { padding-bottom: var(--s4); }
 /* Zypsapp badge in footer */
 .zyps-badge { display: flex; align-items: center; gap: 8px; margin: 12px 0; color: #4B5563; font-size: 14px; }
 .zyps-badge img { display: block; }
+
+/* Brand colour pass: Zypsapp purple and amber accents */
+.site-header { border-top: 6px solid var(--primary); }
+.brand img { display: block; height: 40px; width: auto; }
+h1 { color: var(--primary); }
+.card { border-top: 4px solid #F19425; }
+.site-footer { background: var(--primary); color: var(--white); border-top: 0; }
+.site-footer p, .site-footer .zyps-badge { color: var(--white); }
+.site-footer a { color: #F8AB20; }
+.site-footer a:hover { color: var(--white); }
+.consent { display: flex; flex-direction: column; gap: var(--s2); margin: var(--s4) 0; }
+.check { display: flex; gap: var(--s2); align-items: flex-start; font-weight: 400; }
+.check input { margin-top: 4px; min-width: 20px; min-height: 20px; }
+.optional-fields { border: 1px solid var(--divider); border-radius: 8px; padding: var(--s3) var(--s4); margin: 0 0 var(--s4); }
+.optional-fields legend { font-weight: 600; padding: 0 var(--s1); }
