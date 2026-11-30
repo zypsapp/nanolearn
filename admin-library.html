@@ -32,6 +32,17 @@
       <button class="btn btn-block" type="submit">Sign in</button>
     </form>
     <p id="lib-signin-status" class="status" role="status"></p>
+    <details class="first-time">
+      <summary>New staff member? Set up your account</summary>
+      <p class="hint">Use the email and invite code the owner sent you. Choose your own password (at least 10 characters).</p>
+      <form id="join-form" novalidate>
+        <div class="field"><label for="join-email">Your email</label><input id="join-email" type="email" autocomplete="username"></div>
+        <div class="field"><label for="join-code">Invite code</label><input id="join-code" type="text" autocomplete="off"></div>
+        <div class="field"><label for="join-pass">Choose a password</label><input id="join-pass" type="password" autocomplete="new-password" minlength="10"></div>
+        <button class="btn btn-block" type="submit">Create my account</button>
+      </form>
+      <p id="join-status" class="status" role="status" aria-live="polite"></p>
+    </details>
   </section>
 
   <section id="mfa-card" class="card" hidden aria-labelledby="mfa-heading">
@@ -50,7 +61,7 @@
   </section>
 
   <div id="lib-panels" hidden>
-    <p class="who-row"><span id="who"></span> <button id="lib-signout" class="btn btn-secondary" type="button">Sign out</button></p>
+    <p class="who-row"><span id="who"></span> <span><button id="add-backup" class="btn btn-text" type="button">Add a backup authenticator</button> <button id="lib-signout" class="btn btn-secondary" type="button">Sign out</button></span></p>
     <p id="lib-status" class="status" role="status" aria-live="polite"></p>
     <nav class="admin-nav" aria-label="Admin sections"><ul class="nav-list">
       <li data-perm="analytics"><a href="#analytics">Analytics</a></li><li data-perm="library"><a href="#library">Genres and courses</a></li>
@@ -133,7 +144,8 @@
         </fieldset>
         <button class="btn" type="submit">Save staff member</button>
       </form>
-      <p class="hint">After saving, create their login in Supabase: Authentication, Users, Add user, with the same email and "Auto Confirm User" ticked. Send them the password privately.</p>
+      <div id="st-invite" class="alert alert-info" role="status" hidden></div>
+      <p class="hint">Saving a new person gives you a one-time invite code. Send them the code and this page's address. They set their own password and authenticator. Use Reset if they forget their password or lose their phone.</p>
       <div class="table-wrap"><table class="admin-table" id="st-table"></table></div>
     </section>
   </div>

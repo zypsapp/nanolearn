@@ -591,3 +591,5 @@ h3 { font-weight: 500; }
   .course-rows .course-card { grid-template-areas: "title link" "outcome link" "meta link" "price link"; }
   .course-rows .course-card .meta + .meta { grid-area: price; }
 }
+.first-time { margin-top: var(--s4); border-top: 1px solid var(--mist); padding-top: var(--s3); }
+.first-time summary { cursor: pointer; font-weight: 600; color: var(--aubergine); }

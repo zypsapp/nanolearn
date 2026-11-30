@@ -91,37 +91,48 @@
 
     var LABEL = { library: "Library", analytics: "Analytics", coupons: "Coupons", licences: "Licences", completions: "Completions", feedback: "Feedback" };
     function staff() {
-      sb.from("staff").select("*").order("created_at").then(function (r) {
-        var t = $("st-table"); var rows = r.data || [];
-        table("st-table", ["Email", "Name", "Access", "Active", ""], rows.map(function (s) {
-          return [s.email, s.name, s.role === "owner" ? "Everything (owner)" : (s.permissions || []).map(function (p) { return LABEL[p] || p; }).join(", ") || "Nothing", s.active ? "Yes" : "No", ""];
+      sb.from("staff").select("*").order("created_at").then(function (res) {
+        var t = $("st-table"), rows = res.data || [];
+        table("st-table", ["Email", "Name", "Access", "Status", ""], rows.map(function (s) {
+          var st = !s.active ? "Switched off" : s.user_id ? "Active" : s.invite_expires ? "Invited, code valid until " + s.invite_expires.slice(0, 10) : "Not signed up";
+          return [s.email, s.name, s.role === "owner" ? "Everything (owner)" : (s.permissions || []).map(function (p) { return LABEL[p] || p; }).join(", ") || "Nothing", st, ""];
         }), "No staff yet.");
-        // Add Edit / Remove buttons for non-owner rows.
         var trs = t.querySelectorAll("tr");
         rows.forEach(function (s, i) {
           if (s.role === "owner") return;
           var cell = trs[i + 1].lastChild;
-          var edit = document.createElement("button"); edit.type = "button"; edit.className = "btn btn-text"; edit.textContent = "Edit";
-          edit.onclick = function () {
+          function btn(label, fn) { var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-text"; b.textContent = label; b.onclick = fn; cell.appendChild(b); }
+          btn("Edit", function () {
             $("st-email").value = s.email; $("st-name").value = s.name || "";
             document.querySelectorAll("#st-form input[type=checkbox]").forEach(function (c) { c.checked = (s.permissions || []).indexOf(c.value) !== -1; });
             $("st-email").focus();
-          };
-          var tog = document.createElement("button"); tog.type = "button"; tog.className = "btn btn-text"; tog.textContent = s.active ? "Switch off" : "Switch on";
-          tog.onclick = function () { sb.from("staff").update({ active: !s.active }).eq("email", s.email).then(staff); };
-          var del = document.createElement("button"); del.type = "button"; del.className = "btn btn-text"; del.textContent = "Remove";
-          del.onclick = function () { if (confirm("Remove " + s.email + "? They lose all access.")) sb.from("staff").delete().eq("email", s.email).then(staff); };
-          cell.appendChild(edit); cell.appendChild(tog); cell.appendChild(del);
+          });
+          btn("Reset", function () {
+            if (!confirm("Reset " + s.email + "? Their password and authenticator stop working and they get a new invite code.")) return;
+            sb.rpc("reset_staff", { p_email: s.email }).then(function (x) { if (!x.error) showInvite(s.email, x.data); staff(); });
+          });
+          btn(s.active ? "Switch off" : "Switch on", function () {
+            sb.rpc("set_staff_active", { p_email: s.email, p_active: !s.active }).then(staff);
+          });
+          btn("Remove", function () {
+            if (confirm("Remove " + s.email + "? Their login is deleted.")) sb.rpc("remove_staff", { p_email: s.email }).then(staff);
+          });
         });
       });
+    }
+    function showInvite(email, code) {
+      var box = $("st-invite"); box.hidden = !code; if (!code) return;
+      box.textContent = "Invite code for " + email + ": " + code + ". Valid for 7 days, works once. Send it with this page's address: " + location.origin + location.pathname;
     }
     $("st-form").addEventListener("submit", function (e) {
       e.preventDefault();
       var email = $("st-email").value.trim().toLowerCase();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("lib-status").textContent = "Enter a valid staff email."; return; }
       var perms = []; document.querySelectorAll("#st-form input[type=checkbox]:checked").forEach(function (c) { perms.push(c.value); });
-      sb.from("staff").upsert({ email: email, name: $("st-name").value.trim() || null, role: "staff", permissions: perms, active: true })
-        .then(function (r) { $("lib-status").textContent = r.error ? "Could not save (an owner cannot be changed here)." : "Saved " + email + "."; if (!r.error) { $("st-form").reset(); staff(); } });
+      sb.rpc("save_staff", { p_email: email, p_name: $("st-name").value.trim(), p_perms: perms }).then(function (x) {
+        if (x.error) { $("lib-status").textContent = "Could not save: " + x.error.message; return; }
+        $("lib-status").textContent = "Saved " + email + "."; showInvite(email, x.data); $("st-form").reset(); staff();
+      });
     });
   };
 })();

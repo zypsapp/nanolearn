@@ -134,6 +134,42 @@
       .then(function (r) { say("lib-status", r.error ? "Could not add (title may already exist)." : "Course added as an idea."); $("new-course-title").value = ""; load(); });
   });
 
+  // ---- New staff: create password with invite code ----
+  $("join-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = $("join-email").value.trim().toLowerCase(), code = $("join-code").value.trim(), pass = $("join-pass").value;
+    if (!email || !code) { say("join-status", "Enter your email and invite code."); return; }
+    if (pass.length < 10) { say("join-status", "The password needs at least 10 characters."); return; }
+    say("join-status", "Setting up...");
+    function claim() {
+      sb.rpc("claim_staff_invite", { p_code: code }).then(function (r) {
+        if (r.error || !r.data) { say("join-status", "That invite code did not work. It may be wrong, used or older than 7 days. Ask the owner for a new one."); sb.auth.signOut(); return; }
+        $("join-pass").value = ""; say("join-status", "Account ready. Now set up your authenticator app.");
+        mfaGate();
+      });
+    }
+    sb.auth.signUp({ email: email, password: pass }).then(function (r) {
+      if (r.data && r.data.session) { claim(); return; }
+      // Already registered: try signing in with this password, then claim.
+      sb.auth.signInWithPassword({ email: email, password: pass }).then(function (s) {
+        if (s.error) { say("join-status", "Could not create the account. If you already have one, sign in above, or ask the owner to reset you."); return; }
+        claim();
+      });
+    });
+  });
+
+  // ---- Backup authenticator (second phone or second app) ----
+  $("add-backup").addEventListener("click", function () {
+    sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "Backup " + Date.now() }).then(function (e) {
+      if (e.error) { say("lib-status", "Could not start. Sign out and in again, then try."); return; }
+      pendingFactor = e.data.id; backupMode = true;
+      $("mfa-qr").src = e.data.totp.qr_code; $("mfa-secret").textContent = e.data.totp.secret;
+      $("mfa-setup").hidden = false; $("mfa-card").hidden = false; $("lib-panels").hidden = true;
+      say("mfa-status", "Scan this with your second phone or app, then enter its 6-digit code.");
+    });
+  });
+  var backupMode = false;
+
   // ---- Two-factor sign-in (authenticator app, TOTP) ----
   var pendingFactor = null;
   function mfaGate() {
@@ -166,7 +202,9 @@
     if (!/^\d{6}$/.test(code)) { say("mfa-status", "Enter the 6-digit code."); return; }
     sb.auth.mfa.challengeAndVerify({ factorId: pendingFactor, code: code }).then(function (r) {
       if (r.error) { say("mfa-status", "That code did not work. Wait for a new code and try again."); return; }
-      $("mfa-code").value = ""; $("mfa-card").hidden = true; load();
+      $("mfa-code").value = ""; $("mfa-card").hidden = true;
+      if (backupMode) { backupMode = false; $("lib-panels").hidden = false; say("lib-status", "Backup authenticator added. Either phone's code now works."); return; }
+      load();
     });
   });
 
