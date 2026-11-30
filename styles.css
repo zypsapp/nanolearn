@@ -619,3 +619,34 @@ h1, h2 { font-weight: 600; letter-spacing: -0.015em; }
 .hero h1 { font-weight: 600; }
 .how-steps li::before { font-weight: 600; }
 .course-rows .course-card h3 { font-weight: 600; font-size: 24px; }
+
+/* Learner pages */
+.progress { height: 6px; background: var(--mist); border-radius: 3px; overflow: hidden; margin: 8px 0 12px; max-width: 420px; }
+.progress span { display: block; height: 100%; background: var(--brass); }
+.cert-link { margin-left: 16px; }
+.lesson-wrap { display: grid; gap: 32px; }
+@media (min-width: 960px) { .lesson-wrap { grid-template-columns: 280px 1fr; align-items: start; } .lesson-nav { position: sticky; top: 16px; } }
+.ls-course { font-size: 22px; margin: 8px 0 16px; }
+.ls-modules { margin: 0; padding-left: 20px; }
+.ls-modules li { margin: 0 0 10px; }
+.ls-modules a { color: var(--ink); text-decoration: none; }
+.ls-modules a[aria-current="page"] { color: var(--aubergine); font-weight: 600; text-decoration: underline; text-decoration-color: var(--brass); }
+.ls-modules a.done::after { content: " \2713"; color: var(--success); font-weight: 700; }
+.lesson-main { max-width: 760px; }
+.lesson-body { font-size: 18px; line-height: 1.7; }
+.lesson-body h3 { margin-top: 32px; }
+.ls-media { display: grid; gap: 16px; margin: 0 0 24px; }
+.ls-item { margin: 0; }
+.ls-video, .ls-slides { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+.ls-slides { background: #fff; border: 1px solid var(--mist); }
+.ls-slide-img { width: 100%; height: auto; border: 1px solid var(--mist); }
+.ls-item audio { width: 100%; }
+.ls-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 32px 0; }
+.ai-note { margin-top: 40px; }
+/* Admin content */
+.ct-mod h3 { margin-top: 0; }
+.ct-files { margin: 0 0 12px; padding-left: 20px; }
+.ct-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ct-add input[type=text], .ct-add input[type=url] { flex: 1 1 220px; }
+.my-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.my-rows h3 { font-family: var(--display); font-size: 24px; margin: 0 0 4px; }

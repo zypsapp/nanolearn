@@ -30,7 +30,14 @@
   <h1 id="w-title">Checking your payment</h1>
   <div class="card">
     <p id="w-msg" role="status" aria-live="polite">Please wait a moment. Do not pay again.</p>
-    <p id="w-next" hidden><a id="w-course" class="btn btn-gold" href="index.html">Open your course</a></p>
+    <form id="w-acct" hidden novalidate>
+      <h2 class="co-title">Open your course</h2>
+      <p>Enter the email you paid with and choose a password. You will use these to sign in from any device.</p>
+      <div class="field"><label for="w-email">Email you paid with</label><input id="w-email" type="email" autocomplete="email"></div>
+      <div class="field"><label for="w-pass">Password (at least 8 characters)</label><input id="w-pass" type="password" autocomplete="new-password" minlength="8"></div>
+      <button class="btn btn-gold btn-block" type="submit">Open my course</button>
+      <p id="w-acct-status" class="status" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </main>
 <footer class="site-footer">
@@ -54,8 +61,7 @@
         if (j.status === "paid") {
           t.textContent = "Payment received. Thank you.";
           m.textContent = "Your order number is " + id + ". A receipt will come to your email. Keep this number if you contact us.";
-          document.getElementById("w-course").href = "course.html?course=" + encodeURIComponent(j.course);
-          document.getElementById("w-next").hidden = false;
+          window.NLPaid = { order: id, course: j.course }; openAccess();
         } else if (j.status === "failed") {
           t.textContent = "Payment not completed";
           m.textContent = "No money was taken for order " + id + ". You can go back and try again.";
@@ -68,6 +74,29 @@
   }
   if (/^NL[A-Z0-9]{8,30}$/.test(id)) check(); else { document.getElementById("w-title").textContent = "No order found"; document.getElementById("w-msg").textContent = "Open this page from the payment confirmation."; }
 })();
+</script>
+<script src="js/vendor/supabase.js"></script>
+<script src="js/learner.js"></script>
+<script>
+function openAccess() {
+  var L = NLL, $ = L.$, p = window.NLPaid;
+  function claim() {
+    L.sb.rpc("claim_order", { p_order: p.order }).then(function (r) {
+      if (r.data === "ok") { location.href = "lesson.html?course=" + encodeURIComponent(p.course); return; }
+      $("w-acct").hidden = false;
+      $("w-acct-status").textContent = r.data === "email" ? "This order was paid with a different email. Sign in with that email." : "Could not link the order. Email connect.nanolearn@gmail.com with order " + p.order + ".";
+      if (r.data === "email") L.sb.auth.signOut();
+    });
+  }
+  L.user().then(function (u) { if (u) claim(); else $("w-acct").hidden = false; });
+  $("w-acct").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = $("w-email").value.trim().toLowerCase(), pass = $("w-pass").value;
+    if (pass.length < 8) { $("w-acct-status").textContent = "The password needs at least 8 characters."; return; }
+    $("w-acct-status").textContent = "Opening...";
+    L.enter(email, pass).then(function (r) { if (!r.ok) { $("w-acct-status").textContent = r.msg; return; } claim(); });
+  });
+}
 </script>
 <script src="js/track.js"></script>
 </body>

@@ -64,7 +64,7 @@
     <p class="who-row"><span id="who"></span> <span><button id="add-backup" class="btn btn-text" type="button">Add a backup authenticator</button> <button id="lib-signout" class="btn btn-secondary" type="button">Sign out</button></span></p>
     <p id="lib-status" class="status" role="status" aria-live="polite"></p>
     <nav class="admin-nav" aria-label="Admin sections"><ul class="nav-list">
-      <li data-perm="analytics"><a href="#analytics">Analytics</a></li><li data-perm="library"><a href="#library">Genres and courses</a></li>
+      <li data-perm="analytics"><a href="#analytics">Analytics</a></li><li data-perm="library"><a href="#library">Genres and courses</a></li><li data-perm="library"><a href="#content">Course content</a></li>
       <li data-perm="coupons"><a href="#coupons">Coupons</a></li><li data-perm="licences"><a href="#licences">Licences</a></li><li data-perm="completions"><a href="#completions">Completions</a></li><li data-perm="feedback"><a href="#feedback">Feedback</a></li><li data-perm="staff"><a href="#staff">Staff</a></li>
     </ul></nav>
 
@@ -97,6 +97,13 @@
       <button class="btn" type="submit">Add course</button>
     </form>
     <ul id="course-table" class="card-list" aria-label="Courses"></ul>
+    </section>
+
+    <section id="content" data-perm="library" aria-labelledby="ct-h">
+      <h2 id="ct-h">Course content: slides, voiceovers and videos</h2>
+      <p>Choose a course, then add files to each module. Learners see them on the lesson page, only after buying. Files up to 50 MB.</p>
+      <div class="field"><label for="ct-course">Course</label><select id="ct-course"></select></div>
+      <div id="ct-modules"></div>
     </section>
 
     <section id="coupons" data-perm="coupons" aria-labelledby="cp-h">
@@ -156,6 +163,7 @@
     <p class="zyps-badge"><img src="assets/zypsapp-logo.png" alt="Zypsapp logo" height="40"> NanoLearn is a Zypsapp product.</p><p>Grievance officer: Manish. Email: connect.nanolearn@gmail.com</p></div>
 </footer>
 <script src="js/vendor/supabase.js"></script>
+<script src="js/admin-content.js"></script>
 <script src="js/admin-reports.js"></script>
 <script src="js/admin-library.js"></script>
 </body>

@@ -33,7 +33,7 @@
 </head>
 <body>
 <div class="actions"><button type="button" onclick="window.print()">Print or save as PDF</button></div>
-<div class="sheet"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font-size:110px;font-weight:700;color:rgba(53,35,104,.08);transform:rotate(-20deg)">SPECIMEN</div>
+<div class="sheet"><div id="specimen" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font-size:110px;font-weight:700;color:rgba(53,35,104,.08);transform:rotate(-20deg)">SPECIMEN</div>
  <div class="frame"><div class="inner">
   <img class="logo" src="assets/nanolearn-logo.svg" alt="NanoLearn">
   <p class="kicker">Certificate of completion</p>
@@ -51,8 +51,26 @@
   <p class="verify">Verify at nanolearn.zypsapp.com/verify using this certificate ID. A NanoLearn certificate shows course completion only. It is not a degree or a professional licence.</p>
  </div></div>
 </div>
+<script src="js/vendor/supabase.js"></script>
+<script src="js/learner.js"></script>
 <script>
-  // Specimen only. Real certificates will be filled from the database, never from the web address.
+  // Real certificates are filled from the database for their holder only, never from the web address.
+  (function () {
+    var id = new URLSearchParams(location.search).get("id") || "";
+    if (!/^NL-\d{4}-\d{6}$/.test(id) || !window.NLL) return;
+    NLL.user().then(function (u) {
+      if (!u) return;
+      NLL.sb.rpc("my_certificate", { p_id: id }).then(function (r) {
+        var c = (r.data || [])[0]; if (!c) return;
+        document.getElementById("c-name").textContent = c.holder_name;
+        document.getElementById("c-course").textContent = c.course_title;
+        document.getElementById("c-date").textContent = new Date(c.completed_on).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+        document.getElementById("c-id").textContent = c.id;
+        document.getElementById("c-modules").textContent = "all modules";
+        var s = document.getElementById("specimen"); if (s) s.remove();
+      });
+    });
+  })();
 </script>
 <script src="js/track.js"></script>
 </body>

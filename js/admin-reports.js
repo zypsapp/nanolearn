@@ -22,8 +22,9 @@
     li.appendChild(p1); li.appendChild(p2); return li;
   }
 
-  var started = false;
+  var started = false, prevReady = window.NLAdminReady;
   window.NLAdminReady = function (sb, can) {
+    if (prevReady) prevReady(sb, can);
     if (started) return; started = true;
     function analytics() {
       var days = parseInt($("an-days").value, 10);

@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Noto+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="signIn">
+<body data-page="learnerSignIn">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container header-inner">
@@ -25,66 +25,23 @@
   </div>
 </header>
 
-<main id="main" class="container main">
+<main id="main" class="container main narrow">
   <h1>Sign in</h1>
-
-  <p class="stub-note">Build stub: sign-in is not connected. No code is sent and no one is signed in.</p>
-
-  <p id="signin-status" class="status" role="status"></p>
-
+  <p class="lede">Use the email you paid with. New here? Choose a password and your account is created.</p>
   <div class="card">
-    <form id="signin-email-form" novalidate>
-      <div class="error-summary alert alert-error" role="alert" hidden></div>
-
-      <div class="field">
-        <label for="signin-email">Email address</label>
-        <input id="signin-email" name="email" type="email" autocomplete="email" inputmode="email" data-hint="signin-email-hint" aria-describedby="signin-email-hint" required>
-        <p id="signin-email-hint" class="hint">Enter your email address. We will send you a 6-digit code.</p>
-        <p id="signin-email-error" class="field-error" hidden></p>
-      </div>
-
-      <div class="field">
-        <label for="signin-mobile">Mobile number (with country code)</label>
-        <input id="signin-mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" aria-describedby="signin-mobile-hint" required>
-        <p id="signin-mobile-hint" class="hint">Used to find your country for pricing and to contact you about your purchase.</p>
-      </div>
-
+    <form id="in-form" novalidate>
+      <div class="field"><label for="in-email">Email</label><input id="in-email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="in-pass">Password</label><input id="in-pass" type="password" autocomplete="current-password" minlength="8" required aria-describedby="in-pass-hint">
+        <p id="in-pass-hint" class="hint">At least 8 characters.</p></div>
       <div class="consent">
-        <label class="check"><input type="checkbox" id="consent-age" name="consent_age" required> I am 18 years old or older, and I accept the <a href="terms.html">terms of use</a>.</label>
-        <label class="check"><input type="checkbox" id="consent-notice" name="consent_notice" required> I have read the <a href="privacy.html">privacy notice</a> and agree that NanoLearn may use my email and mobile number as described in it.</label>
-        <label class="check"><input type="checkbox" id="consent-optional" name="consent_optional"> Optional: I agree that NanoLearn may use the name, age and location I give below for analytics. I can leave these blank.</label>
+        <label class="check"><input type="checkbox" id="in-consent"> I am 18 or older. I accept the <a href="terms.html">terms</a> and the <a href="privacy.html">privacy notice</a>, and agree that NanoLearn may use my email to run my account.</label>
       </div>
-
-      <fieldset class="optional-fields">
-        <legend>Optional details (only used if you tick the box above)</legend>
-        <div class="field"><label for="signin-name">Name</label><input id="signin-name" name="name" type="text" autocomplete="name"></div>
-        <div class="field"><label for="signin-age">Age</label><input id="signin-age" name="age" type="number" min="1" max="120" inputmode="numeric"></div>
-        <div class="field"><label for="signin-location">Location (city or state)</label><input id="signin-location" name="location" type="text" autocomplete="address-level2"></div>
-      </fieldset>
-
-      <button id="send-code" class="btn btn-block" type="submit">Send code</button>
+      <button class="btn btn-gold btn-block" type="submit">Sign in</button>
+      <p id="in-status" class="status" role="status" aria-live="polite"></p>
     </form>
-
-    <form id="signin-code-form" novalidate hidden>
-      <div class="error-summary alert alert-error" role="alert" hidden></div>
-
-      <p id="signin-sent-to"></p>
-
-      <div class="field">
-        <label for="signin-code">6-digit code</label>
-        <input id="signin-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" data-hint="signin-code-hint" aria-describedby="signin-code-hint">
-        <p id="signin-code-hint" class="hint">Paste the code or type it in.</p>
-        <p id="signin-code-error" class="field-error" hidden></p>
-      </div>
-
-      <div class="btn-row">
-        <button id="sign-in-button" class="btn" type="submit">Sign in</button>
-        <button id="send-new-code" class="btn btn-secondary" type="button">Send a new code</button>
-      </div>
-    </form>
+    <p class="hint">Forgot your password? Email connect.nanolearn@gmail.com from the same address and we will reset it.</p>
   </div>
 </main>
-
 <footer class="site-footer">
   <div class="container">
     <p class="zyps-badge"><img src="assets/zypsapp-logo.png" alt="Zypsapp logo" height="40"> NanoLearn is a Zypsapp product.</p>
@@ -93,7 +50,26 @@
     <p><a href="help.html#refund-policy">Refund policy</a> &middot; <a href="help.html">Help</a> &middot; <a href="privacy.html">Privacy notice</a> &middot; <a href="terms.html">Terms and disclaimers</a></p>
   </div>
 </footer>
-<script src="js/app.js" defer></script>
+<script src="js/vendor/supabase.js"></script>
+<script src="js/learner.js"></script>
+<script>
+(function () {
+  var L = NLL, $ = L.$;
+  $("in-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = $("in-email").value.trim().toLowerCase(), pass = $("in-pass").value;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("in-status").textContent = "Enter a valid email address."; return; }
+    if (pass.length < 8) { $("in-status").textContent = "The password needs at least 8 characters."; return; }
+    if (!$("in-consent").checked) { $("in-status").textContent = "Tick the box to accept the terms and privacy notice."; return; }
+    $("in-status").textContent = "Signing in...";
+    L.enter(email, pass).then(function (r) {
+      if (!r.ok) { $("in-status").textContent = r.msg; return; }
+      var next = L.param("next");
+      location.href = /^[a-z-]+\.html(\?[\w=&%.-]*)?$/.test(next) ? next : "my-courses.html";
+    });
+  });
+})();
+</script>
 <script src="js/track.js"></script>
 </body>
 </html>
