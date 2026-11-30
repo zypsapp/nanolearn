@@ -97,8 +97,13 @@
         sb.from("courses").update({ draft_start: date.value || null }).eq("slug", c.slug).then(function (r) { say("lib-status", r.error ? "Could not set date." : "Drafting date saved. Review and go-live dates update automatically."); load(); });
       } });
       var plan = c.draft_start ? "Review due " + c.review_due + ". Go live " + c.go_live_on + "." : "No drafting day set.";
+      var tIn = el("input", { type: "text", value: c.title, "aria-label": "Course name" });
+      var tSave = el("button", { className: "btn btn-secondary", type: "button", textContent: "Rename", onclick: function () {
+        var v = tIn.value.trim(); if (v.length < 3) { say("lib-status", "Enter a course name."); return; }
+        sb.from("courses").update({ title: v }).eq("slug", c.slug).then(function (r) { say("lib-status", r.error ? "Could not rename." : "Course renamed."); load(); });
+      } });
       cl.appendChild(el("li", { className: "card" }, [
-        el("h3", { textContent: c.title }),
+        el("label", { textContent: "Course name" }), tIn, tSave,
         el("label", { textContent: "Genre" }), gsel,
         el("label", { textContent: "Status" }), ssel,
         el("label", { textContent: "Drafting starts" }), date,
