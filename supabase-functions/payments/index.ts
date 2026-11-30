@@ -9,7 +9,13 @@ const PROD = (Deno.env.get("CASHFREE_MODE") ?? "TEST").toUpperCase() === "PROD";
 const CF_BASE = PROD ? "https://api.cashfree.com/pg" : "https://sandbox.cashfree.com/pg";
 const CF_VERSION = "2025-01-01";
 const DB = Deno.env.get("SUPABASE_URL") + "/rest/v1";
-const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+// New Supabase projects provide secret keys in SUPABASE_SECRET_KEYS (JSON); older ones in SUPABASE_SERVICE_ROLE_KEY.
+function serviceKey(): string {
+  const legacy = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (legacy) return legacy;
+  try { const k = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}"); return k.default ?? Object.values(k)[0] ?? ""; } catch { return ""; }
+}
+const SERVICE = serviceKey();
 const SITE = "https://nanolearn.zypsapp.com";
 const PRICE_INR = 99;   // Rs 99 before tax, the published price
 const GST_RATE = 0.18;  // 18% GST added on top (domestic). Confirm with CA.
@@ -96,6 +102,14 @@ async function verifySignature(raw: string, ts: string, sig: string) {
 }
 
 Deno.serve(async (req) => {
+  try { return await handle(req); } catch (e) {
+    console.error("payments error", e);
+    // In test mode say what failed, to make setup problems easy to see. Never in production.
+    return json({ error: "server", detail: PROD ? undefined : String((e as Error)?.message ?? e).slice(0, 300) }, 500);
+  }
+});
+
+async function handle(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   if (req.method !== "POST") return json({ error: "method" }, 405);
   if (!CF_ID || !CF_SECRET) return json({ error: "not_configured" }, 503);
@@ -153,4 +167,4 @@ Deno.serve(async (req) => {
     return json(await confirm(id));
   }
   return json({ error: "action" }, 400);
-});
+}
