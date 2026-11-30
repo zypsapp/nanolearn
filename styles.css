@@ -7,16 +7,16 @@
 
 :root {
   /* Colour tokens */
-  --ink: #1A1F2B;
+  --ink: #13293D;
   --ink-2: #4A5263;
   --white: #FFFFFF;
-  --surface: #F5F7FA;
+  --surface: #F4F5F5;
   --border: #6B7385;
   --divider: #D0D5DD;
-  --primary: #1F5FBF;
-  --primary-hover: #174A9A;
-  --primary-pressed: #0B3D91;
-  --info-tint: #E8F0FC;
+  --primary: #352368;
+  --primary-hover: #2B1C54;
+  --primary-pressed: #1F1440;
+  --info-tint: #F1ECF7;
   --success: #1E7A46;
   --success-tint: #E6F4EC;
   --error: #B42318;
@@ -449,3 +449,7 @@ details > :not(summary) { padding-bottom: var(--s4); }
     scroll-behavior: auto !important;
   }
 }
+
+/* Zypsapp badge in footer */
+.zyps-badge { display: flex; align-items: center; gap: 8px; margin: 12px 0; color: #4B5563; font-size: 14px; }
+.zyps-badge img { display: block; }

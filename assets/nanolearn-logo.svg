@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 140" role="img" aria-labelledby="t d">
+  <title id="t">NanoLearn logo</title>
+  <desc id="d">A blue rounded square with a white open book shape, next to the word NanoLearn.</desc>
+  <rect x="10" y="20" width="100" height="100" rx="24" fill="#1F5FBF"/>
+  <!-- open book: two pages meeting at a spine -->
+  <path d="M60 44 C50 38 36 38 28 42 L28 92 C36 88 50 88 60 94 Z" fill="#FFFFFF"/>
+  <path d="M60 44 C70 38 84 38 92 42 L92 92 C84 88 70 88 60 94 Z" fill="#FFFFFF" opacity="0.85"/>
+  <!-- a small spark above the book: "nano" idea of a small step -->
+  <circle cx="60" cy="30" r="5" fill="#FFFFFF"/>
+  <text x="134" y="88" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#1A1F2B">Nano<tspan fill="#1F5FBF">Learn</tspan></text>
+  <text x="136" y="116" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#4B5563">Practical courses. Pay once.</text>
+</svg>
