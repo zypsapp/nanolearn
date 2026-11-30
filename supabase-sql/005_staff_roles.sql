@@ -61,15 +61,22 @@ drop policy if exists "admin orders"   on public.orders;
 drop policy if exists "admin progress" on public.progress;
 
 create policy "staff library genres"  on public.genres  for all using (public.has_perm('library')) with check (public.has_perm('library'));
+drop policy if exists "staff library courses" on public.courses;
 create policy "staff library courses" on public.courses for all using (public.has_perm('library')) with check (public.has_perm('library'));
+drop policy if exists "staff analytics events" on public.events;
 create policy "staff analytics events" on public.events for select using (public.has_perm('analytics'));
+drop policy if exists "staff feedback" on public.feedback;
 create policy "staff feedback" on public.feedback for select using (public.has_perm('feedback'));
 create policy "staff coupons"  on public.coupons  for all using (public.has_perm('coupons')) with check (public.has_perm('coupons'));
+drop policy if exists "staff licences" on public.orders;
 create policy "staff licences" on public.orders   for select using (public.has_perm('licences'));
+drop policy if exists "staff completions" on public.progress;
 create policy "staff completions" on public.progress for select using (public.has_perm('completions'));
 
+drop policy if exists "staff read self or all" on public.staff;
 create policy "staff read self or all" on public.staff for select
   using (public.has_perm('staff') or lower(email) = lower(coalesce(auth.jwt() ->> 'email', '')));
+drop policy if exists "owner manages staff" on public.staff;
 create policy "owner manages staff" on public.staff for all
   using (public.has_perm('staff')) with check (public.has_perm('staff') and role = 'staff');
 grant select, insert, update, delete on public.staff to authenticated;
