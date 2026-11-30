@@ -468,3 +468,5 @@ h1 { color: var(--primary); }
 .check input { margin-top: 4px; min-width: 20px; min-height: 20px; }
 .optional-fields { border: 1px solid var(--divider); border-radius: 8px; padding: var(--s3) var(--s4); margin: 0 0 var(--s4); }
 .optional-fields legend { font-weight: 600; padding: 0 var(--s1); }
+
+.faculty-line { color: var(--primary); margin-bottom: var(--s3); }
