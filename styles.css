@@ -493,7 +493,7 @@ h1 { color: var(--primary); }
 
 /* =====================================================================
    NanoLearn premium design (v2)
-   Aubergine ink, porcelain page, brass rules. Bodoni Moda for headings,
+   Aubergine ink, porcelain page, brass rules. Source Serif 4 for headings,
    Noto Sans for reading (it also covers Hindi when translations come).
    ===================================================================== */
 :root {
@@ -504,7 +504,7 @@ h1 { color: var(--primary); }
   --brass: #B8862E;
   --brass-text: #8A5F12;
   --gold: #F2B13A;
-  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --display: "Source Serif 4", Georgia, "Times New Roman", serif;
 }
 body { background: var(--porcelain); color: var(--ink); }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; color: var(--aubergine); letter-spacing: -0.01em; }
@@ -611,3 +611,11 @@ h3, .how-steps h3 { font-weight: 600; font-size: 20px; color: var(--aubergine); 
 .how-steps li::before { font-family: var(--display); }
 .course-rows .course-card h3 { font-family: var(--display); font-weight: 600; font-size: 26px; }
 h1, h2 { font-weight: 600; }
+
+/* Display face changed from Bodoni Moda to Source Serif 4: still a classic serif, but with
+   sturdy, even strokes that stay readable at every size. */
+:root { --display: "Source Serif 4", Georgia, "Times New Roman", serif; }
+h1, h2 { font-weight: 600; letter-spacing: -0.015em; }
+.hero h1 { font-weight: 600; }
+.how-steps li::before { font-weight: 600; }
+.course-rows .course-card h3 { font-weight: 600; font-size: 24px; }
