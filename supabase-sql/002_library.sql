@@ -69,3 +69,8 @@ insert into public.courses (slug, title, genre_id, level, outcome, status) value
  ('the-call-that-closes','The Call That Closes: AI Scripts for Sales Conversations',(select id from public.genres where name='Communication'),'Beginner',null,'review'),
  ('cut-subscriptions','Cut the Subscriptions: Five Paid Tools You Can Replace',(select id from public.genres where name='Money'),'Beginner',null,'review')
 on conflict (slug) do nothing;
+
+-- New Supabase projects do not grant table access to the API roles by default.
+-- Row level security above still decides which rows each role can see or change.
+grant select on public.genres, public.courses to anon;
+grant select, insert, update, delete on public.genres, public.courses to authenticated;
