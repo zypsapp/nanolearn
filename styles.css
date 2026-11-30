@@ -484,3 +484,9 @@ h1 { color: var(--primary); }
 .admin-table th { background: var(--info-tint); color: var(--primary); }
 .spark { display: flex; align-items: flex-end; gap: 3px; height: 90px; padding: 4px 0; margin-bottom: var(--s5); }
 .spark .bar { display: block; width: 10px; background: #F19425; border-radius: 2px 2px 0 0; }
+
+/* Admin: section menu stays on screen while scrolling */
+.admin-nav { position: sticky; top: 0; z-index: 20; background: var(--white); border-bottom: 2px solid var(--primary); padding: 8px 0; margin: 0 0 var(--s4); box-shadow: 0 2px 6px rgba(19,41,61,.08); }
+.admin-nav .nav-list a { font-weight: 600; }
+#lib-panels section { scroll-margin-top: 72px; }
+.who-row { display: flex; gap: var(--s3); align-items: center; justify-content: space-between; flex-wrap: wrap; }

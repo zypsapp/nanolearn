@@ -22,7 +22,9 @@
     li.appendChild(p1); li.appendChild(p2); return li;
   }
 
-  window.NLAdminReady = function (sb) {
+  var started = false;
+  window.NLAdminReady = function (sb, can) {
+    if (started) return; started = true;
     function analytics() {
       var days = parseInt($("an-days").value, 10);
       Promise.all([sb.rpc("course_stats", { p_days: days }), sb.rpc("daily_visits", { p_days: days })]).then(function (r) {
@@ -68,21 +70,58 @@
         .then(function (r) { $("lib-status").textContent = r.error ? "Could not create (code may exist)." : "Coupon " + code + " created."; coupons(); });
     });
 
-    sb.from("orders").select("*").order("paid_at", { ascending: false }).limit(200).then(function (r) {
+    if (can("licences")) sb.from("orders").select("*").order("paid_at", { ascending: false }).limit(200).then(function (r) {
       table("li-table", ["Order", "Email", "Course", "Amount", "Coupon", "Status", "Devices", "Paid"],
         (r.data || []).map(function (o) { return [o.id, o.learner_email, o.course_slug, o.amount + " " + o.currency, o.coupon_code, o.status, o.devices_used + " of 2", (o.paid_at || "").slice(0, 10)]; }),
         "No orders yet. Orders appear here once payments are connected.");
     });
-    sb.from("progress").select("*").limit(500).then(function (r) {
+    if (can("completions")) sb.from("progress").select("*").limit(500).then(function (r) {
       table("co-table", ["Email", "Course", "Modules done", "Completed", "Certificate"],
         (r.data || []).map(function (p) { return [p.learner_email, p.course_slug, p.modules_done + " of " + p.modules_total, (p.completed_at || "").slice(0, 10), p.certificate_id]; }),
         "No learners yet.");
     });
-    sb.from("feedback").select("*").order("at", { ascending: false }).limit(200).then(function (r) {
+    if (can("feedback")) sb.from("feedback").select("*").order("at", { ascending: false }).limit(200).then(function (r) {
       table("fb-table", ["Date", "Course", "Rating", "Recommend", "Helped", "Unclear", "Change", "Reply to"],
         (r.data || []).map(function (f) { return [(f.at || "").slice(0, 10), f.course_slug, f.rating, f.recommend, f.helped, f.unclear, f.change, f.reply_email]; }),
         "No feedback yet.");
     });
-    analytics(); coupons();
+    if (can("analytics")) analytics();
+    if (can("coupons")) coupons();
+    if (can("staff")) staff();
+
+    var LABEL = { library: "Library", analytics: "Analytics", coupons: "Coupons", licences: "Licences", completions: "Completions", feedback: "Feedback" };
+    function staff() {
+      sb.from("staff").select("*").order("created_at").then(function (r) {
+        var t = $("st-table"); var rows = r.data || [];
+        table("st-table", ["Email", "Name", "Access", "Active", ""], rows.map(function (s) {
+          return [s.email, s.name, s.role === "owner" ? "Everything (owner)" : (s.permissions || []).map(function (p) { return LABEL[p] || p; }).join(", ") || "Nothing", s.active ? "Yes" : "No", ""];
+        }), "No staff yet.");
+        // Add Edit / Remove buttons for non-owner rows.
+        var trs = t.querySelectorAll("tr");
+        rows.forEach(function (s, i) {
+          if (s.role === "owner") return;
+          var cell = trs[i + 1].lastChild;
+          var edit = document.createElement("button"); edit.type = "button"; edit.className = "btn btn-text"; edit.textContent = "Edit";
+          edit.onclick = function () {
+            $("st-email").value = s.email; $("st-name").value = s.name || "";
+            document.querySelectorAll("#st-form input[type=checkbox]").forEach(function (c) { c.checked = (s.permissions || []).indexOf(c.value) !== -1; });
+            $("st-email").focus();
+          };
+          var tog = document.createElement("button"); tog.type = "button"; tog.className = "btn btn-text"; tog.textContent = s.active ? "Switch off" : "Switch on";
+          tog.onclick = function () { sb.from("staff").update({ active: !s.active }).eq("email", s.email).then(staff); };
+          var del = document.createElement("button"); del.type = "button"; del.className = "btn btn-text"; del.textContent = "Remove";
+          del.onclick = function () { if (confirm("Remove " + s.email + "? They lose all access.")) sb.from("staff").delete().eq("email", s.email).then(staff); };
+          cell.appendChild(edit); cell.appendChild(tog); cell.appendChild(del);
+        });
+      });
+    }
+    $("st-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = $("st-email").value.trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("lib-status").textContent = "Enter a valid staff email."; return; }
+      var perms = []; document.querySelectorAll("#st-form input[type=checkbox]:checked").forEach(function (c) { perms.push(c.value); });
+      sb.from("staff").upsert({ email: email, name: $("st-name").value.trim() || null, role: "staff", permissions: perms, active: true })
+        .then(function (r) { $("lib-status").textContent = r.error ? "Could not save (an owner cannot be changed here)." : "Saved " + email + "."; if (!r.error) { $("st-form").reset(); staff(); } });
+    });
   };
 })();

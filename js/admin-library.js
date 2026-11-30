@@ -30,20 +30,27 @@
     sb.auth.signOut().then(function () { location.reload(); });
   });
 
+  var access = null;
+  function can(p) { return access && access.permissions.indexOf(p) !== -1; }
   function load() {
-    Promise.all([
-      sb.from("genres").select("*").order("sort_order"),
-      sb.from("courses").select("*").order("created_at")
-    ]).then(function (r) {
-      if (r[0].error || r[1].error) { say("lib-signin-status", "Could not load. You may not be an admin."); return; }
-      // Non-admins only see live courses, so confirm admin rights explicitly.
-      sb.rpc("is_admin").then(function (a) {
-        if (!a.data) { say("lib-signin-status", "This account is not an admin."); return; }
-        genres = r[0].data; courses = r[1].data;
-        $("lib-signin-card").hidden = true; $("lib-panels").hidden = false;
-        render();
-        if (window.NLAdminReady) window.NLAdminReady(sb);
-      });
+    sb.rpc("my_access").then(function (a) {
+      var me = a.data && a.data[0];
+      if (!me) { $("lib-signin-card").hidden = false; say("lib-signin-status", "This account does not have staff access."); return; }
+      access = me;
+      $("lib-signin-card").hidden = true; $("lib-panels").hidden = false;
+      $("who").textContent = "Signed in as " + (me.name || me.email) + (me.role === "owner" ? " (owner)" : "");
+      // Show only what this person may use. The database enforces the same rules.
+      document.querySelectorAll("[data-perm]").forEach(function (el) { el.hidden = !can(el.getAttribute("data-perm")); });
+      if (can("library")) {
+        Promise.all([
+          sb.from("genres").select("*").order("sort_order"),
+          sb.from("courses").select("*").order("created_at")
+        ]).then(function (r) {
+          if (r[0].error || r[1].error) { say("lib-status", "Could not load the library."); return; }
+          genres = r[0].data; courses = r[1].data; render();
+        });
+      }
+      if (window.NLAdminReady) window.NLAdminReady(sb, can);
     });
   }
 
