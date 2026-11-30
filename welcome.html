@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="styles.css">
 <meta name="robots" content="noindex">
 </head>
-<body data-page="welcome" data-session="learner">
+<body data-page="paid">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container header-inner">
@@ -26,16 +26,13 @@
   </div>
 </header>
 
-<main id="main" class="container main">
-  <h1>Welcome to NanoLearn</h1>
-
-  <p class="stub-note">Build stub: the order status is not connected. Until the server confirms payment, this page shows "We are confirming your payment."</p>
-
-  <div id="welcome-state" aria-live="polite">
-    <p>Checking your order.</p>
+<main id="main" class="container main narrow">
+  <h1 id="w-title">Checking your payment</h1>
+  <div class="card">
+    <p id="w-msg" role="status" aria-live="polite">Please wait a moment. Do not pay again.</p>
+    <p id="w-next" hidden><a id="w-course" class="btn btn-gold" href="index.html">Open your course</a></p>
   </div>
 </main>
-
 <footer class="site-footer">
   <div class="container">
     <p class="zyps-badge"><img src="assets/zypsapp-logo.png" alt="Zypsapp logo" height="40"> NanoLearn is a Zypsapp product.</p>
@@ -44,7 +41,34 @@
     <p><a href="help.html#refund-policy">Refund policy</a> &middot; <a href="help.html">Help</a> &middot; <a href="privacy.html">Privacy notice</a> &middot; <a href="terms.html">Terms and disclaimers</a></p>
   </div>
 </footer>
-<script src="js/app.js" defer></script>
+<script>
+(function () {
+  var FN = "https://secgvlcrusnemhwlovml.supabase.co/functions/v1/payments";
+  var KEY = "sb_publishable_k9aEo-fouSsccq53uN4-hQ_uO3-Sv5C";
+  var id = new URLSearchParams(location.search).get("order_id") || "";
+  var tries = 0;
+  function check() {
+    fetch(FN, { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY }, body: JSON.stringify({ action: "confirm", order_id: id }) })
+      .then(function (r) { return r.json(); }).then(function (j) {
+        var t = document.getElementById("w-title"), m = document.getElementById("w-msg");
+        if (j.status === "paid") {
+          t.textContent = "Payment received. Thank you.";
+          m.textContent = "Your order number is " + id + ". A receipt will come to your email. Keep this number if you contact us.";
+          document.getElementById("w-course").href = "course.html?course=" + encodeURIComponent(j.course);
+          document.getElementById("w-next").hidden = false;
+        } else if (j.status === "failed") {
+          t.textContent = "Payment not completed";
+          m.textContent = "No money was taken for order " + id + ". You can go back and try again.";
+        } else if (++tries < 10) { setTimeout(check, 3000); }
+        else {
+          t.textContent = "Payment still processing";
+          m.textContent = "We have not had confirmation yet for order " + id + ". Do not pay again. If money left your account, email connect.nanolearn@gmail.com with this number.";
+        }
+      }).catch(function () { if (++tries < 10) setTimeout(check, 3000); });
+  }
+  if (/^NL[A-Z0-9]{8,30}$/.test(id)) check(); else { document.getElementById("w-title").textContent = "No order found"; document.getElementById("w-msg").textContent = "Open this page from the payment confirmation."; }
+})();
+</script>
 <script src="js/track.js"></script>
 </body>
 </html>

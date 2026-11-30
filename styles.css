@@ -593,3 +593,7 @@ h3 { font-weight: 500; }
 }
 .first-time { margin-top: var(--s4); border-top: 1px solid var(--mist); padding-top: var(--s3); }
 .first-time summary { cursor: pointer; font-weight: 600; color: var(--aubergine); }
+.narrow { max-width: 640px; }
+.co-title { font-size: 26px; margin: 0 0 8px; }
+.co-price { margin: 0 0 20px; } #co-amount { font-family: var(--display); font-size: 30px; color: var(--aubergine); margin-right: 8px; }
+.row-inline { display: flex; gap: 8px; } .row-inline input { flex: 1; }

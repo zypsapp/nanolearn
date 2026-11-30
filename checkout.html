@@ -3,7 +3,6 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0;url=index.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Checkout | NanoLearn</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Noto+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="checkout">
+<body data-page="pay">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container header-inner">
@@ -26,60 +25,30 @@
   </div>
 </header>
 
-<main id="main" class="container main">
-  <p class="meta"><a id="checkout-back" href="index.html">Back to course</a></p>
+<main id="main" class="container main narrow">
+  <p class="meta"><a id="back" href="index.html">Back to courses</a></p>
   <h1>Checkout</h1>
-  <p class="lede" id="checkout-course">Loading course</p>
-
-  <p id="checkout-price" class="meta" aria-live="polite"></p>
-
-  <p class="stub-note">Build stub: payment is not connected. Pay now shows the payment-page message only. No payment is taken and no access is granted.</p>
-
+  <p id="mode-note" class="alert alert-warning" role="note" hidden>Test mode: no real money is taken. Use Cashfree's test card or test UPI details.</p>
   <div class="card">
-    <form id="checkout-form" novalidate>
-      <div class="error-summary alert alert-error" role="alert" hidden></div>
-
-      <div class="field">
-        <label for="email">Email address</label>
-        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" data-draft="checkout-email" data-hint="email-hint" aria-describedby="email-hint" required>
-        <p id="email-hint" class="hint">We send your receipt here. You sign in with a one-time code sent to this address.</p>
-        <p id="email-error" class="field-error" hidden></p>
+    <h2 id="co-title" class="co-title">Loading course</h2>
+    <p class="co-price"><span id="co-amount"></span> <span class="meta">One payment, lifetime access, up to 2 devices.</span></p>
+    <form id="pay-form" novalidate>
+      <div class="field"><label for="pay-email">Email</label>
+        <input id="pay-email" type="email" autocomplete="email" required aria-describedby="pay-email-hint">
+        <p id="pay-email-hint" class="hint">Your receipt and course access come to this address.</p></div>
+      <div class="field"><label for="pay-phone">Mobile number with country code</label>
+        <input id="pay-phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required></div>
+      <div class="field"><label for="pay-coupon">Coupon code (optional)</label>
+        <div class="row-inline"><input id="pay-coupon" type="text" autocomplete="off"><button id="apply" class="btn btn-secondary" type="button">Apply</button></div></div>
+      <div class="consent">
+        <label class="check"><input type="checkbox" id="pay-consent"> I am 18 or older. I accept the <a href="terms.html">terms</a> and the <a href="privacy.html">privacy notice</a>, and agree that NanoLearn may use my email and mobile number to give me this course.</label>
       </div>
-
-      <div class="field">
-        <label for="mobile">Mobile number with country code</label>
-        <input id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" data-hint="mobile-hint" aria-describedby="mobile-hint" required>
-        <p id="mobile-hint" class="hint">We use your country code to show your price and currency. We do not verify this number.</p>
-        <p id="mobile-error" class="field-error" hidden></p>
-      </div>
-
-      <details class="field">
-        <summary>Add GST invoice details (optional)</summary>
-        <div class="field">
-          <label for="gstin">GST number <span class="optional">(optional)</span></label>
-          <input id="gstin" name="gstin" type="text" autocomplete="off" data-draft="checkout-gstin">
-        </div>
-        <div class="field">
-          <label for="gst-name">Business name <span class="optional">(optional)</span></label>
-          <input id="gst-name" name="gst_name" type="text" autocomplete="organization" data-draft="checkout-gst-name">
-        </div>
-      </details>
-
-      <div class="field">
-        <div class="checkbox-field">
-          <input id="terms" name="terms" type="checkbox" data-hint="terms-hint" aria-describedby="terms-hint">
-          <label for="terms">I agree to the <a href="help.html#terms">terms of sale</a> and the <a href="help.html#refund-policy">refund policy</a>.</label>
-        </div>
-        <p id="terms-hint" class="hint">Full refund within 7 days if the course will not load or play. <a href="help.html#refund-policy">Read the full policy.</a></p>
-        <p id="terms-error" class="field-error" hidden></p>
-      </div>
-
-      <button id="pay-button" class="btn btn-block" type="submit">Pay now</button>
-      <p id="checkout-status" class="status" role="status"></p>
+      <button id="pay-btn" class="btn btn-gold btn-block" type="submit">Pay securely with Cashfree</button>
+      <p id="pay-status" class="status" role="status" aria-live="polite"></p>
     </form>
   </div>
+  <p class="hint">Full refund within 7 days if the course will not load or play. <a href="help.html#refund-policy">Refund policy</a></p>
 </main>
-
 <footer class="site-footer">
   <div class="container">
     <p class="zyps-badge"><img src="assets/zypsapp-logo.png" alt="Zypsapp logo" height="40"> NanoLearn is a Zypsapp product.</p>
@@ -88,7 +57,49 @@
     <p><a href="help.html#refund-policy">Refund policy</a> &middot; <a href="help.html">Help</a> &middot; <a href="privacy.html">Privacy notice</a> &middot; <a href="terms.html">Terms and disclaimers</a></p>
   </div>
 </footer>
-<script src="js/app.js" defer></script>
+<script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+<script>
+(function () {
+  var FN = "https://secgvlcrusnemhwlovml.supabase.co/functions/v1/payments";
+  var KEY = "sb_publishable_k9aEo-fouSsccq53uN4-hQ_uO3-Sv5C";
+  var $ = function (id) { return document.getElementById(id); };
+  var course = new URLSearchParams(location.search).get("course") || "";
+  $("back").href = course ? "course.html?course=" + encodeURIComponent(course) : "index.html";
+  function call(body) {
+    return fetch(FN, { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); });
+  }
+  var MSG = { course: "This course cannot be bought right now.", coupon: "That coupon is not valid, used up or expired.",
+    email: "Enter a valid email address.", phone: "Enter your mobile number with country code, for example +91 98765 43210.",
+    consent: "Tick the box to accept the terms and privacy notice.", gateway: "The payment page could not open. Please try again in a minute.",
+    not_configured: "Payments are not switched on yet." };
+  function rupees(a) { return "Rs " + (Math.round(a * 100) / 100).toFixed(a % 1 ? 2 : 0); }
+  function quote() {
+    var code = $("pay-coupon").value.trim();
+    return call({ action: "quote", course: course, coupon: code || null }).then(function (x) {
+      if (!x.ok) { $("pay-status").textContent = MSG[x.j.error] || "Something went wrong."; return false; }
+      $("co-title").textContent = x.j.title;
+      $("co-amount").textContent = rupees(x.j.amount) + (x.j.coupon ? " after coupon " + x.j.coupon : "");
+      $("pay-status").textContent = x.j.coupon ? "Coupon applied." : "";
+      return true;
+    }).catch(function () { $("pay-status").textContent = "Could not reach the payment service. Check your connection."; });
+  }
+  quote();
+  $("apply").addEventListener("click", quote);
+  $("pay-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!$("pay-consent").checked) { $("pay-status").textContent = MSG.consent; return; }
+    $("pay-btn").disabled = true; $("pay-status").textContent = "Opening the secure payment page...";
+    if (window.NLTrack) NLTrack("buy_click", course);
+    call({ action: "create", course: course, email: $("pay-email").value, phone: $("pay-phone").value,
+           coupon: $("pay-coupon").value.trim() || null, consent: true }).then(function (x) {
+      if (!x.ok) { $("pay-btn").disabled = false; $("pay-status").textContent = MSG[x.j.error] || "Something went wrong."; return; }
+      if (x.j.mode === "sandbox") $("mode-note").hidden = false;
+      Cashfree({ mode: x.j.mode }).checkout({ paymentSessionId: x.j.payment_session_id, redirectTarget: "_self" });
+    }).catch(function () { $("pay-btn").disabled = false; $("pay-status").textContent = "Could not reach the payment service. Check your connection."; });
+  });
+})();
+</script>
 <script src="js/track.js"></script>
 </body>
 </html>
