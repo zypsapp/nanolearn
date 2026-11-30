@@ -31,7 +31,9 @@
   <p id="mode-note" class="alert alert-warning" role="note" hidden>Test mode: no real money is taken. Use Cashfree's test card or test UPI details.</p>
   <div class="card">
     <h2 id="co-title" class="co-title">Loading course</h2>
-    <p class="co-price"><span id="co-amount"></span> <span class="meta">One payment, lifetime access, up to 2 devices.</span></p>
+    <p class="co-price"><span id="co-amount"></span></p>
+    <table class="co-bill"><tr><td>Course price</td><td id="co-base"></td></tr><tr><td>GST (18%)</td><td id="co-gst"></td></tr><tr class="co-total"><td>Total</td><td id="co-total"></td></tr></table>
+    <p class="meta">One payment, lifetime access, up to 2 devices.</p>
     <form id="pay-form" novalidate>
       <div class="field"><label for="pay-email">Email</label>
         <input id="pay-email" type="email" autocomplete="email" required aria-describedby="pay-email-hint">
@@ -73,13 +75,15 @@
     email: "Enter a valid email address.", phone: "Enter your mobile number with country code, for example +91 98765 43210.",
     consent: "Tick the box to accept the terms and privacy notice.", gateway: "The payment page could not open. Please try again in a minute.",
     not_configured: "Payments are not switched on yet." };
-  function rupees(a) { return "Rs " + (Math.round(a * 100) / 100).toFixed(a % 1 ? 2 : 0); }
+  function rupees(a) { a = Number(a); return "Rs " + (a % 1 ? a.toFixed(2) : String(a)); }
   function quote() {
     var code = $("pay-coupon").value.trim();
     return call({ action: "quote", course: course, coupon: code || null }).then(function (x) {
       if (!x.ok) { $("pay-status").textContent = MSG[x.j.error] || "Something went wrong."; return false; }
       $("co-title").textContent = x.j.title;
-      $("co-amount").textContent = rupees(x.j.amount) + (x.j.coupon ? " after coupon " + x.j.coupon : "");
+      $("co-amount").textContent = rupees(x.j.amount);
+      $("co-base").textContent = rupees(x.j.base) + (x.j.coupon ? " (coupon " + x.j.coupon + ")" : "");
+      $("co-gst").textContent = rupees(x.j.gst); $("co-total").textContent = rupees(x.j.amount);
       $("pay-status").textContent = x.j.coupon ? "Coupon applied." : "";
       return true;
     }).catch(function () { $("pay-status").textContent = "Could not reach the payment service. Check your connection."; });

@@ -11,7 +11,8 @@ const CF_VERSION = "2025-01-01";
 const DB = Deno.env.get("SUPABASE_URL") + "/rest/v1";
 const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const SITE = "https://nanolearn.zypsapp.com";
-const PRICE_INR = 99; // Rs 99, the published price
+const PRICE_INR = 99;   // Rs 99 before tax, the published price
+const GST_RATE = 0.18;  // 18% GST added on top (domestic). Confirm with CA.
 
 const CORS = {
   "Access-Control-Allow-Origin": SITE,
@@ -51,10 +52,13 @@ async function priceFor(courseSlug: string, couponCode: string | null) {
     const c = (await db(`coupons?code=eq.${encodeURIComponent(couponCode)}&select=*`))[0];
     const today = new Date().toISOString().slice(0, 10);
     if (!c || !c.active || c.used_count >= c.max_uses || (c.expires_on && c.expires_on < today)) return { error: "coupon" };
-    amount = Math.max(1, Math.round(PRICE_INR * (100 - c.percent_off)) / 100); // Cashfree minimum is Rs 1
+    amount = Math.round(PRICE_INR * (100 - c.percent_off)) / 100;
     coupon = c.code;
   }
-  return { course, amount, coupon };
+  const base = Math.max(1, amount);                       // Cashfree minimum is Rs 1
+  const gst = Math.round(base * GST_RATE * 100) / 100;
+  const total = Math.round((base + gst) * 100) / 100;
+  return { course, base, gst, amount: total, coupon };
 }
 
 async function confirm(orderId: string) {
@@ -117,7 +121,7 @@ Deno.serve(async (req) => {
     if (!SLUG.test(slug)) return json({ error: "course" }, 400);
     const p = await priceFor(slug, code);
     if (p.error) return json({ error: p.error }, 400);
-    if (body.action === "quote") return json({ amount: p.amount, currency: "INR", title: p.course.title, coupon: p.coupon });
+    if (body.action === "quote") return json({ base: p.base, gst: p.gst, amount: p.amount, currency: "INR", title: p.course.title, coupon: p.coupon });
 
     if (!EMAIL.test(email)) return json({ error: "email" }, 400);
     if (!PHONE.test(phone)) return json({ error: "phone" }, 400);
@@ -125,7 +129,7 @@ Deno.serve(async (req) => {
 
     const id = "NL" + Date.now().toString(36).toUpperCase() + crypto.randomUUID().slice(0, 6).toUpperCase();
     await db("orders", { method: "POST", body: JSON.stringify({
-      id, learner_email: email, learner_phone: phone, course_slug: slug, amount: p.amount, currency: "INR",
+      id, learner_email: email, learner_phone: phone, course_slug: slug, amount: p.amount, base_amount: p.base, gst_amount: p.gst, currency: "INR",
       coupon_code: p.coupon, status: "pending",
     }) });
     const r = await cf("/orders", { method: "POST", body: JSON.stringify({
