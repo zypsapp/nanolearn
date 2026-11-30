@@ -470,3 +470,9 @@ h1 { color: var(--primary); }
 .optional-fields legend { font-weight: 600; padding: 0 var(--s1); }
 
 .faculty-line { color: var(--primary); margin-bottom: var(--s3); }
+
+/* Logos: same height (40px) for NanoLearn in the header and Zypsapp in the footer, both aligned to the page container */
+.brand img, .zyps-badge img { height: 40px; width: auto; display: block; }
+.zyps-badge { margin: 0 0 var(--s3); font-size: 16px; }
+/* The NanoLearn SVG has padding around its icon: 56px tall gives a 40px icon, matching the 40px Zypsapp logo */
+.brand img { height: 56px; }
