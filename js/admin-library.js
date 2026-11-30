@@ -1,0 +1,130 @@
+// Genre, course and schedule manager. Uses Supabase with the publishable key only.
+// Access is enforced by the database (is_admin()), not by this page.
+(function () {
+  var URL_ = "https://secgvlcrusnemhwlovml.supabase.co";
+  var KEY = "sb_publishable_k9aEo-fouSsccq53uN4-hQ_uO3-Sv5C";
+  var sb = window.supabase.createClient(URL_, KEY);
+  var $ = function (id) { return document.getElementById(id); };
+  var genres = [], courses = [];
+  var STATUSES = ["idea", "drafting", "review", "approved", "live"];
+
+  function say(id, msg) { $(id).textContent = msg; }
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { e[k] = attrs[k]; });
+    (kids || []).forEach(function (c) { e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return e;
+  }
+
+  $("lib-signin").addEventListener("submit", function (e) {
+    e.preventDefault();
+    say("lib-signin-status", "Signing in...");
+    sb.auth.signInWithPassword({ email: $("lib-email").value.trim(), password: $("lib-password").value })
+      .then(function (r) {
+        if (r.error) { say("lib-signin-status", "Sign-in failed. Check the email and password."); return; }
+        $("lib-password").value = "";
+        load();
+      });
+  });
+  $("lib-signout").addEventListener("click", function () {
+    sb.auth.signOut().then(function () { location.reload(); });
+  });
+
+  function load() {
+    Promise.all([
+      sb.from("genres").select("*").order("sort_order"),
+      sb.from("courses").select("*").order("created_at")
+    ]).then(function (r) {
+      if (r[0].error || r[1].error) { say("lib-signin-status", "Could not load. You may not be an admin."); return; }
+      // Non-admins only see live courses, so confirm admin rights explicitly.
+      sb.rpc("is_admin").then(function (a) {
+        if (!a.data) { say("lib-signin-status", "This account is not an admin."); return; }
+        genres = r[0].data; courses = r[1].data;
+        $("lib-signin-card").hidden = true; $("lib-panels").hidden = false;
+        render();
+      });
+    });
+  }
+
+  function genreSelect(current, onchange) {
+    var s = el("select", { onchange: onchange });
+    s.appendChild(el("option", { value: "", textContent: "No genre" }));
+    genres.forEach(function (g) {
+      var o = el("option", { value: g.id, textContent: g.name });
+      if (g.id === current) o.selected = true;
+      s.appendChild(o);
+    });
+    return s;
+  }
+
+  function render() {
+    // Genres
+    var gl = $("genre-list"); gl.innerHTML = "";
+    genres.forEach(function (g, i) {
+      var name = el("input", { type: "text", value: g.name, "aria-label": "Genre name" });
+      var save = el("button", { className: "btn btn-secondary", type: "button", textContent: "Rename", onclick: function () {
+        sb.from("genres").update({ name: name.value.trim() }).eq("id", g.id).then(function (r) { say("lib-status", r.error ? "Could not rename (name may exist)." : "Renamed."); load(); });
+      } });
+      var up = el("button", { className: "btn btn-text", type: "button", textContent: "Up", disabled: i === 0, onclick: function () { swap(i, i - 1); } });
+      var down = el("button", { className: "btn btn-text", type: "button", textContent: "Down", disabled: i === genres.length - 1, onclick: function () { swap(i, i + 1); } });
+      var count = courses.filter(function (c) { return c.genre_id === g.id; }).length;
+      var del = el("button", { className: "btn btn-text", type: "button", textContent: "Delete", onclick: function () {
+        if (!confirm("Delete this genre? Its " + count + " course(s) will move to 'No genre'.")) return;
+        sb.from("genres").delete().eq("id", g.id).then(function () { say("lib-status", "Genre deleted."); load(); });
+      } });
+      gl.appendChild(el("li", { className: "card" }, [name, el("p", { className: "meta", textContent: count + " course(s)" }), el("div", { className: "btn-row" }, [save, up, down, del])]));
+    });
+
+    // Courses
+    var cl = $("course-table"); cl.innerHTML = "";
+    courses.forEach(function (c) {
+      var gsel = genreSelect(c.genre_id, function () {
+        sb.from("courses").update({ genre_id: gsel.value || null }).eq("slug", c.slug).then(function (r) { say("lib-status", r.error ? "Could not move." : "Moved to " + (gsel.options[gsel.selectedIndex].text) + "."); load(); });
+      });
+      var ssel = el("select", { onchange: function () {
+        sb.from("courses").update({ status: ssel.value }).eq("slug", c.slug).then(function (r) { say("lib-status", r.error ? "Could not update status." : "Status updated."); load(); });
+      } });
+      STATUSES.forEach(function (s) { var o = el("option", { value: s, textContent: s }); if (s === c.status) o.selected = true; ssel.appendChild(o); });
+      var date = el("input", { type: "date", value: c.draft_start || "", onchange: function () {
+        sb.from("courses").update({ draft_start: date.value || null }).eq("slug", c.slug).then(function (r) { say("lib-status", r.error ? "Could not set date." : "Drafting date saved. Review and go-live dates update automatically."); load(); });
+      } });
+      var plan = c.draft_start ? "Review due " + c.review_due + ". Go live " + c.go_live_on + "." : "No drafting day set.";
+      cl.appendChild(el("li", { className: "card" }, [
+        el("h3", { textContent: c.title }),
+        el("label", { textContent: "Genre" }), gsel,
+        el("label", { textContent: "Status" }), ssel,
+        el("label", { textContent: "Drafting starts" }), date,
+        el("p", { className: "meta", textContent: plan })
+      ]));
+    });
+    var ng = $("new-course-genre"); ng.innerHTML = "";
+    genres.forEach(function (g) { ng.appendChild(el("option", { value: g.id, textContent: g.name })); });
+  }
+
+  function swap(a, b) {
+    var ga = genres[a], gb = genres[b];
+    Promise.all([
+      sb.from("genres").update({ sort_order: gb.sort_order }).eq("id", ga.id),
+      sb.from("genres").update({ sort_order: ga.sort_order }).eq("id", gb.id)
+    ]).then(load);
+  }
+
+  $("genre-add").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = $("genre-new").value.trim(); if (n.length < 2) { say("lib-status", "Enter a genre name."); return; }
+    var max = genres.reduce(function (m, g) { return Math.max(m, g.sort_order); }, 0);
+    sb.from("genres").insert({ name: n, sort_order: max + 1 }).then(function (r) {
+      say("lib-status", r.error ? "Could not add (it may already exist)." : "Genre added."); $("genre-new").value = ""; load();
+    });
+  });
+
+  $("course-add").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var t = $("new-course-title").value.trim(); if (!t) { say("lib-status", "Enter a course title."); return; }
+    var slug = t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+    sb.from("courses").insert({ slug: slug, title: t, genre_id: $("new-course-genre").value || null, status: "idea", draft_start: $("new-course-date").value || null })
+      .then(function (r) { say("lib-status", r.error ? "Could not add (title may already exist)." : "Course added as an idea."); $("new-course-title").value = ""; load(); });
+  });
+
+  sb.auth.getSession().then(function (s) { if (s.data.session) load(); });
+})();

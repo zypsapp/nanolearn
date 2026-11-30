@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library admin | NanoLearn</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="admin-library">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><img src="assets/nanolearn-logo.svg" alt="NanoLearn home" height="40"></a>
+    <nav aria-label="Main"><ul class="nav-list"><li><a href="admin.html">Admin home</a></li></ul></nav>
+  </div>
+</header>
+
+<main id="main" class="container main">
+  <h1>Library: genres, courses and schedule</h1>
+
+  <section id="lib-signin-card" class="card" aria-labelledby="lib-signin-heading">
+    <h2 id="lib-signin-heading">Admin sign-in</h2>
+    <form id="lib-signin" novalidate>
+      <div class="field"><label for="lib-email">Admin email address</label>
+        <input id="lib-email" type="email" autocomplete="username" inputmode="email"></div>
+      <div class="field"><label for="lib-password">Password</label>
+        <input id="lib-password" type="password" autocomplete="current-password"></div>
+      <button class="btn btn-block" type="submit">Sign in</button>
+    </form>
+    <p id="lib-signin-status" class="status" role="status"></p>
+  </section>
+
+  <div id="lib-panels" hidden>
+    <p><button id="lib-signout" class="btn btn-secondary" type="button">Sign out</button></p>
+    <p id="lib-status" class="status" role="status" aria-live="polite"></p>
+
+    <h2>Genres</h2>
+    <p>Add, rename, reorder or delete genres at any time. Deleting a genre does not delete its courses.</p>
+    <form id="genre-add" novalidate>
+      <div class="field"><label for="genre-new">New genre name</label><input id="genre-new" type="text" autocomplete="off"></div>
+      <button class="btn" type="submit">Add genre</button>
+    </form>
+    <ul id="genre-list" class="card-list" aria-label="Genres"></ul>
+
+    <h2>Courses</h2>
+    <p>Move a course to another genre, change its status, or set the day drafting starts. Review is due 3 days later and go-live is 6 days after the drafting day. Nothing goes live until you set its status to live.</p>
+    <form id="course-add" novalidate>
+      <div class="field"><label for="new-course-title">New course idea (title)</label><input id="new-course-title" type="text" autocomplete="off"></div>
+      <div class="field"><label for="new-course-genre">Genre</label><select id="new-course-genre"></select></div>
+      <div class="field"><label for="new-course-date">Drafting starts (optional)</label><input id="new-course-date" type="date"></div>
+      <button class="btn" type="submit">Add course</button>
+    </form>
+    <ul id="course-table" class="card-list" aria-label="Courses"></ul>
+  </div>
+</main>
+
+<footer class="site-footer">
+<p class="zyps-badge"><img src="assets/zypsapp-logo.png" alt="Zypsapp logo" width="28" height="28"> NanoLearn is a Zypsapp product.</p>
+  <div class="container"><p>Grievance officer: Manish. Email: connect.nanolearn@gmail.com</p></div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/admin-library.js"></script>
+</body>
+</html>
