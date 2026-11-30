@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My courses | NanoLearn</title>
+<link rel="stylesheet" href="styles.css">
+<meta name="robots" content="noindex">
+</head>
+<body data-page="myCourses" data-session="learner">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">NanoLearn</a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="my-courses.html" aria-current="page">My courses</a></li>
+        <li><a href="devices.html">Devices</a></li>
+        <li><a href="receipts.html">Receipts</a></li>
+        <li><a href="help.html">Help</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="container main">
+  <h1>My courses</h1>
+
+  <p class="stub-note">Build stub: sign-in and progress are not connected. Lists show empty states until they are.</p>
+
+  <div id="my-error" class="alert alert-error" role="alert" hidden>
+    <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <div>
+      <p class="alert-title">We could not load your courses.</p>
+      <p>Check your connection and try again.</p>
+      <button class="btn btn-secondary" type="button" data-action="reload">Try again</button>
+    </div>
+  </div>
+
+  <div id="my-empty" class="empty" hidden>
+    <p>You have no courses yet.</p>
+    <p><a class="btn btn-secondary" href="index.html">Browse courses</a></p>
+  </div>
+
+  <ul id="my-list" class="card-list" aria-label="Your courses"></ul>
+  <p id="my-status" class="status" role="status"></p>
+
+  <p class="meta">Certificates appear on each course once you finish every module.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Grievance officer: Manish. Email: [GRIEVANCE_EMAIL]</p>
+    <p><a href="help.html#refund-policy">Refund policy</a> &middot; <a href="help.html">Help</a></p>
+  </div>
+</footer>
+<script src="js/app.js" defer></script>
+</body>
+</html>

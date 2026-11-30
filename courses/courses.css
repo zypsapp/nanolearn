@@ -1,0 +1,146 @@
+/*
+ * Course page styles. Loaded after ../styles.css and uses only its tokens.
+ * Mobile first. Min-width queries at 600 and 900px only.
+ */
+
+.draft-banner { margin-top: 0; }
+.draft-banner p:last-child { margin-bottom: 0; }
+
+.course-header { margin-bottom: var(--s5); }
+.course-header .badge { margin-bottom: var(--s3); }
+.course-header .lede p { margin: 0 0 var(--s3); }
+.course-header .lede p:last-child { margin-bottom: 0; }
+.facts dd p { margin: 0 0 var(--s2); }
+.facts dd p:last-child { margin-bottom: 0; }
+.facts dd .price { display: inline-block; }
+
+.course-body > h2 { margin-top: var(--s6); }
+
+/* Tables: scroll sideways inside their box on small screens */
+.table-wrap {
+  overflow-x: auto;
+  margin: 0 0 var(--s4);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+}
+.table-wrap table { width: 100%; border-collapse: collapse; }
+.table-wrap th,
+.table-wrap td {
+  padding: var(--s2) var(--s3);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--divider);
+}
+.table-wrap thead th { background: var(--surface); font-weight: 600; }
+.table-wrap tbody tr:last-child td { border-bottom: 0; }
+
+blockquote {
+  margin: 0 0 var(--s4);
+  padding: var(--s3) var(--s4);
+  border-left: 4px solid var(--divider);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+blockquote p:last-child { margin-bottom: 0; }
+
+hr { border: 0; border-top: 1px solid var(--divider); margin: var(--s5) 0; }
+
+s { color: var(--ink-2); }
+
+/* Module panels: one collapsible per module, closed until opened */
+details.module {
+  margin: 0 0 var(--s3);
+  padding: 0 var(--s4);
+  background: var(--white);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-card);
+}
+details.module > summary {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1) var(--s3);
+  min-height: 48px;
+  padding: var(--s3) 0;
+}
+details.module > summary::after { align-self: center; }
+.module-heading {
+  flex: 1 1 240px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 26px;
+}
+.module-length { font-weight: 400; }
+.module-body { padding-top: var(--s2); }
+.module-body > h4 { margin-top: var(--s5); }
+.module-body > h5 { margin-top: var(--s4); }
+.module-body > p:first-child { margin-top: 0; }
+details.module[open] > summary { border-bottom: 1px solid var(--divider); margin-bottom: var(--s3); }
+details.module > summary::-webkit-details-marker { display: none; }
+
+/* Answer panel nested inside a module: hidden until opened */
+details.answer {
+  margin: var(--s3) 0 var(--s4);
+  padding: 0 var(--s3);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+details.answer > summary { min-height: 44px; padding: var(--s2) 0; color: var(--primary); }
+details.answer > summary:hover { color: var(--primary-hover); text-decoration: underline; }
+details.answer > :not(summary) { padding-bottom: var(--s3); }
+
+/* Reviewer notes and sources */
+.reviewer-notes h3 { margin-top: var(--s5); }
+.reviewer-notes ol > li,
+.reviewer-notes ul > li { margin-bottom: var(--s2); }
+.source-list { padding-left: var(--s5); }
+.source-list > li { margin-bottom: var(--s4); overflow-wrap: anywhere; }
+
+/* Worksheet: long write-in lines wrap instead of overflowing */
+.printable p,
+.printable li { overflow-wrap: anywhere; }
+.printable h3 { margin-top: var(--s6); }
+.printable details.teacher-only {
+  margin: var(--s5) 0;
+  padding: 0 var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+.printable details.teacher-only > summary { padding: var(--s3) 0; }
+
+/* Index cards */
+.course-card .card-outcome { margin: 0; }
+.course-card .meta { margin: 0; }
+.course-card .btn { align-self: flex-start; margin-top: var(--s2); }
+
+@media (min-width: 600px) {
+  .table-wrap table { min-width: 0; }
+}
+
+@media print {
+  body * { visibility: hidden !important; }
+  #worksheet, #worksheet * { visibility: visible !important; }
+  #worksheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+  .teacher-only { display: none !important; }
+  .no-print { display: none !important; }
+  .printable details.module,
+  .printable details.answer { display: none !important; }
+  details { border: 0 !important; }
+  .printable h3 { break-before: auto; }
+}
+
+/* Long URLs and unbroken strings wrap inside the page on small screens */
+main p,
+main li,
+main td,
+main th,
+main dd,
+main summary,
+main blockquote { overflow-wrap: anywhere; }

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson | NanoLearn</title>
+<link rel="stylesheet" href="styles.css">
+<meta name="robots" content="noindex">
+</head>
+<body data-page="lesson" data-session="learner">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">NanoLearn</a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="my-courses.html" aria-current="page">My courses</a></li>
+        <li><a href="devices.html">Devices</a></li>
+        <li><a href="receipts.html">Receipts</a></li>
+        <li><a href="help.html">Help</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="container main">
+  <p class="meta"><a href="my-courses.html">My courses</a></p>
+  <p id="lesson-course" class="meta"></p>
+  <h1 id="lesson-title">Loading lesson</h1>
+  <p id="lesson-language" class="meta">Language: English. Hindi and Hinglish versions will come later.</p>
+
+  <p id="lesson-progress">Loading progress</p>
+  <div class="progress" id="progress-meter" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="progress-bar" id="progress-fill" style="width:0%"></span>
+  </div>
+
+  <p class="stub-note">Build stub: video, progress, captions and quiz answer checking are not connected.</p>
+
+  <div class="lesson-layout">
+    <div class="lesson-main">
+      <div class="video-box">
+        <video id="lesson-video" controls preload="metadata" playsinline hidden aria-label="Lesson video"></video>
+      </div>
+      <p id="video-empty" class="video-empty">Video is not available yet.</p>
+      <p class="meta">Created with AI. Reviewed by the NanoLearn team.</p>
+
+      <div class="speed-row">
+        <label for="speed">Playback speed</label>
+        <select id="speed">
+          <option value="0.5">0.5x</option>
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="1.75">1.75x</option>
+          <option value="2">2x</option>
+        </select>
+      </div>
+
+      <div class="captions-row">
+        <button id="captions-toggle" class="btn btn-secondary" type="button" aria-pressed="true">Captions</button>
+        <span class="meta">Captions: <span id="captions-state">On</span>. [Caption file to be added]</span>
+      </div>
+
+      <section aria-labelledby="quiz-heading">
+        <h2 id="quiz-heading">Quick check</h2>
+        <form id="quiz-form" novalidate>
+          <fieldset>
+            <legend>[Quiz question to be added]</legend>
+            <div class="radio-row">
+              <input id="quiz-a" name="quiz" type="radio" value="a">
+              <label for="quiz-a">[Answer option A]</label>
+            </div>
+            <div class="radio-row">
+              <input id="quiz-b" name="quiz" type="radio" value="b">
+              <label for="quiz-b">[Answer option B]</label>
+            </div>
+            <div class="radio-row">
+              <input id="quiz-c" name="quiz" type="radio" value="c">
+              <label for="quiz-c">[Answer option C]</label>
+            </div>
+          </fieldset>
+          <button id="quiz-submit" class="btn btn-secondary" type="submit" disabled>Check answer</button>
+          <p id="quiz-status" class="status" role="status"></p>
+        </form>
+      </section>
+
+      <section aria-labelledby="worksheet-heading">
+        <h2 id="worksheet-heading">Worksheet</h2>
+        <p>Download worksheet (PDF, [size to be added]). [Worksheet PDF to be added]</p>
+      </section>
+
+      <section aria-labelledby="transcript-heading">
+        <h2 id="transcript-heading">Transcript</h2>
+        <p>[Transcript to be added. Expected date to be confirmed.]</p>
+      </section>
+    </div>
+
+    <aside class="lesson-side">
+      <section aria-labelledby="notes-heading">
+        <h2 id="notes-heading">Notes</h2>
+        <div class="field">
+          <label for="lesson-notes">Your notes <span class="optional">(optional)</span></label>
+          <textarea id="lesson-notes" data-hint="notes-hint" aria-describedby="notes-hint"></textarea>
+          <p id="notes-hint" class="hint">Notes are saved on this device only.</p>
+        </div>
+        <p><button id="save-notes" class="btn btn-secondary btn-block" type="button" disabled>Save notes</button></p>
+        <p id="notes-status" class="status" role="status"></p>
+      </section>
+
+      <section aria-labelledby="modules-heading">
+        <h2 id="modules-heading">Modules</h2>
+        <nav aria-label="Course modules">
+          <ol id="module-nav" class="module-list"></ol>
+        </nav>
+      </section>
+
+      <p><button id="mark-complete" class="btn btn-secondary btn-block" type="button">Mark lesson complete</button></p>
+      <p id="progress-status" class="status" role="status"></p>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Grievance officer: Manish. Email: [GRIEVANCE_EMAIL]</p>
+    <p><a href="help.html#refund-policy">Refund policy</a> &middot; <a href="help.html">Help</a></p>
+  </div>
+</footer>
+<script src="js/app.js" defer></script>
+</body>
+</html>

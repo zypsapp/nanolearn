@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add this device | NanoLearn</title>
+<link rel="stylesheet" href="styles.css">
+<meta name="robots" content="noindex">
+</head>
+<body data-page="addDevice" data-session="learner">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">NanoLearn</a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="my-courses.html">My courses</a></li>
+        <li><a href="devices.html">Devices</a></li>
+        <li><a href="receipts.html">Receipts</a></li>
+        <li><a href="help.html">Help</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="container main">
+  <h1>Add this device</h1>
+
+  <p class="stub-note">Build stub: device checks are not connected. No device is added.</p>
+
+  <p id="add-status" class="status" role="status"></p>
+
+  <div id="add-error" hidden></div>
+
+  <section id="add-new" class="card" aria-labelledby="add-new-heading" hidden>
+    <h2 id="add-new-heading">Add this device</h2>
+    <p id="add-count"></p>
+    <form id="add-form" novalidate>
+      <div class="error-summary alert alert-error" role="alert" hidden></div>
+
+      <div class="field">
+        <label for="device-name">Device name</label>
+        <input id="device-name" name="device" type="text" autocomplete="off" data-hint="device-name-hint" aria-describedby="device-name-hint">
+        <p id="device-name-hint" class="hint">Filled in for you. You can change it.</p>
+        <p id="device-name-error" class="field-error" hidden></p>
+      </div>
+
+      <div class="btn-row">
+        <button id="add-submit" class="btn" type="submit">Add this device</button>
+        <a id="add-cancel" class="btn btn-secondary" href="my-courses.html">Cancel</a>
+      </div>
+    </form>
+  </section>
+
+  <section id="add-full" class="card" aria-labelledby="add-full-heading" hidden>
+    <h2 id="add-full-heading" tabindex="-1">You cannot add this device</h2>
+    <p>You have used both of your devices. To add this device, remove one of your other devices.</p>
+    <div class="btn-row">
+      <a class="btn" href="devices.html">Manage devices</a>
+      <a id="add-cancel-full" class="btn btn-secondary" href="my-courses.html">Cancel</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Grievance officer: Manish. Email: [GRIEVANCE_EMAIL]</p>
+    <p><a href="help.html#refund-policy">Refund policy</a> &middot; <a href="help.html">Help</a></p>
+  </div>
+</footer>
+<script src="js/app.js" defer></script>
+</body>
+</html>

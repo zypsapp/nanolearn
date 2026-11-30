@@ -1,0 +1,167 @@
+{
+  "_note": "Single source for course names, prices, genre, level and module outlines. Names are provisional (owner, 30 Nov 2026) and editable in the admin panel. Prices are amounts; the display text is built by js/app.js. Text in [square brackets] is a placeholder that needs confirmed content.",
+  "prices": {
+    "IN": {
+      "label": "India",
+      "currency": "INR",
+      "amount": 99
+    },
+    "OTHER": {
+      "label": "Other countries",
+      "currency": "USD",
+      "amount": 5
+    }
+  },
+  "courses": [
+    {
+      "slug": "gemini-your-day",
+      "title": "Your Gemini, Your Day: Get Real Work Done Before Lunch",
+      "genre": "Productivity with AI",
+      "level": "Beginner",
+      "outcome": "Write emails, reports and daily plans faster, and check the AI's work before you use it.",
+      "totalTime": "[N] min",
+      "modules": [
+        {
+          "title": "[Module 1 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 2 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 3 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 4 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 5 title]",
+          "minutes": "[N] min"
+        }
+      ]
+    },
+    {
+      "slug": "hello-chatgpt",
+      "title": "Hello, ChatGPT: Confident From the First Chat",
+      "genre": "AI basics",
+      "level": "Beginner",
+      "outcome": "Get clear answers to your everyday questions from ChatGPT, and know which answers to double-check.",
+      "totalTime": "[N] min",
+      "modules": [
+        {
+          "title": "[Module 1 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 2 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 3 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 4 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 5 title]",
+          "minutes": "[N] min"
+        }
+      ]
+    },
+    {
+      "slug": "connect-claude-work",
+      "title": "Connect Claude to Your Work: Gmail, Drive and Sheets in One Sitting",
+      "genre": "Business tools and automation",
+      "level": "Beginner",
+      "outcome": "Ask one question and get one answer from your own email, Drive and spreadsheets.",
+      "totalTime": "[N] min",
+      "modules": [
+        {
+          "title": "[Module 1 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 2 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 3 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 4 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 5 title]",
+          "minutes": "[N] min"
+        }
+      ]
+    },
+    {
+      "slug": "the-call-that-closes",
+      "title": "The Call That Closes: AI Scripts for Sales Conversations",
+      "genre": "Sales and communication",
+      "level": "Beginner",
+      "outcome": "Plan a sales call that ends in a clear yes or a clear no.",
+      "totalTime": "[N] min",
+      "modules": [
+        {
+          "title": "[Module 1 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 2 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 3 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 4 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 5 title]",
+          "minutes": "[N] min"
+        }
+      ]
+    },
+    {
+      "slug": "cut-subscriptions",
+      "title": "Cut the Subscriptions: Five Paid Tools You Can Replace",
+      "genre": "Personal and business finance tools",
+      "level": "Beginner",
+      "outcome": "See which paid apps you can cancel, and how much that saves each year.",
+      "totalTime": "[N] min",
+      "modules": [
+        {
+          "title": "[Module 1 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 2 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 3 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 4 title]",
+          "minutes": "[N] min"
+        },
+        {
+          "title": "[Module 5 title]",
+          "minutes": "[N] min"
+        }
+      ]
+    }
+  ]
+}

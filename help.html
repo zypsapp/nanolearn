@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help and refunds | NanoLearn</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="help">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">NanoLearn</a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="index.html">Courses</a></li>
+        <li><a href="help.html" aria-current="page">Help</a></li>
+        <li><a href="sign-in.html">Sign in</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="container main">
+  <h1>Help and refunds</h1>
+  <nav aria-label="On this page">
+    <ul>
+      <li><a href="#faq">Questions</a></li>
+      <li><a href="#refund-policy">Refund policy</a></li>
+      <li><a href="#request-refund">Request a refund</a></li>
+      <li><a href="#grievance">Grievances</a></li>
+      <li><a href="#terms">Terms of sale</a></li>
+    </ul>
+  </nav>
+
+  <section id="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+    <details>
+      <summary>How do I sign in?</summary>
+      <p>You sign in with a one-time code sent to your email address. <a href="sign-in.html">Sign in</a>.</p>
+    </details>
+    <details>
+      <summary>How many devices can I use?</summary>
+      <p>You can use 2 devices per account. The limit is shared across all NanoLearn courses. To add a new device, remove one of your other devices on the Devices page.</p>
+    </details>
+    <details>
+      <summary>What does a course cost?</summary>
+      <p><span data-price="IN"></span> in India. <span data-price="OTHER"></span> in other countries. You pay once. Tax is shown at checkout.</p>
+    </details>
+    <details>
+      <summary>Is the course content made with AI?</summary>
+      <p>Created with AI. Reviewed by the NanoLearn team.</p>
+    </details>
+    <details>
+      <summary>Where do I find my invoice?</summary>
+      <p>On the <a href="receipts.html">Receipts</a> page. Download the invoice for the purchase you need.</p>
+    </details>
+    <details>
+      <summary>What if a course will not load or play?</summary>
+      <p>Ask for a full refund within 7 days of buying. Use the form on this page.</p>
+    </details>
+  </section>
+
+  <section id="refund-policy" aria-labelledby="refund-policy-heading">
+    <h2 id="refund-policy-heading">Refund policy</h2>
+    <p>If a course will not load or play, you can ask for a full refund within 7 days of buying. Send a request from Help. Approved refunds go back to your original payment method. Your bank decides how quickly the money appears. To raise a grievance, email our grievance officer, Manish, at [GRIEVANCE_EMAIL].</p>
+  </section>
+
+  <section id="request-refund" aria-labelledby="request-refund-heading">
+    <h2 id="request-refund-heading">Request a refund</h2>
+    <p>Refunds are full refunds within 7 days of buying, if the course will not load or play.</p>
+
+    <p class="stub-note">Build stub: the refund request is not connected. Nothing is sent and no refund is approved.</p>
+
+    <div id="refund-done" class="alert alert-success" role="status" tabindex="-1" hidden>
+      <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <div>
+        <p class="alert-title">Request received</p>
+        <p id="refund-done-text"></p>
+        <p><a class="btn btn-secondary" href="my-courses.html">Back to my courses</a></p>
+      </div>
+    </div>
+
+    <form id="refund-form" novalidate>
+      <div class="error-summary alert alert-error" role="alert" hidden></div>
+
+      <div class="field">
+        <label for="refund-order">Purchase</label>
+        <select id="refund-order" data-hint="refund-order-hint" aria-describedby="refund-order-hint">
+          <option value="">Choose a purchase</option>
+        </select>
+        <p id="refund-order-hint" class="hint">Opened from a receipt, this is filled in for you.</p>
+        <p id="refund-order-error" class="field-error" hidden></p>
+      </div>
+
+      <fieldset class="field">
+        <legend>What happened?</legend>
+        <div class="radio-row">
+          <input id="refund-reason-broken" name="reason" type="radio" value="broken" data-error-id="refund-reason-error">
+          <label for="refund-reason-broken">The course will not load or play</label>
+        </div>
+        <div class="radio-row">
+          <input id="refund-reason-other" name="reason" type="radio" value="other">
+          <label for="refund-reason-other">Something else, tell us more</label>
+        </div>
+        <p id="refund-reason-error" class="field-error" hidden></p>
+      </fieldset>
+
+      <div id="refund-detail-field" class="field" hidden>
+        <label for="refund-detail">Tell us more <span class="optional">(optional)</span></label>
+        <textarea id="refund-detail" data-draft="refund-detail" data-hint="refund-detail-hint" aria-describedby="refund-detail-hint"></textarea>
+        <p id="refund-detail-hint" class="hint">Tell us what happened, if you want to.</p>
+      </div>
+
+      <div id="refund-outside" class="alert alert-info" role="status" hidden></div>
+
+      <div class="field">
+        <label for="refund-email">Confirm your email address</label>
+        <input id="refund-email" name="email" type="email" autocomplete="email" inputmode="email" data-hint="refund-email-hint" aria-describedby="refund-email-hint">
+        <p id="refund-email-hint" class="hint">We reply to this address.</p>
+        <p id="refund-email-error" class="field-error" hidden></p>
+      </div>
+
+      <div class="btn-row">
+        <button id="refund-submit" class="btn" type="submit">Send refund request</button>
+      </div>
+      <p id="refund-status" class="status" role="status"></p>
+    </form>
+  </section>
+
+  <section id="grievance" aria-labelledby="grievance-heading">
+    <h2 id="grievance-heading">Grievances</h2>
+    <p>Grievance officer: Manish.</p>
+    <p>Email: [GRIEVANCE_EMAIL]</p>
+  </section>
+
+  <section id="terms" aria-labelledby="terms-heading">
+    <h2 id="terms-heading">Terms of sale</h2>
+    <p>[Terms of sale text: to be confirmed by the owner]</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Grievance officer: Manish. Email: [GRIEVANCE_EMAIL]</p>
+    <p><a href="help.html#refund-policy">Refund policy</a> &middot; <a href="help.html">Help</a></p>
+  </div>
+</footer>
+<script src="js/app.js" defer></script>
+</body>
+</html>

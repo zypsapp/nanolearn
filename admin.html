@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | NanoLearn</title>
+<link rel="stylesheet" href="styles.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-page="admin">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">NanoLearn admin</a>
+  </div>
+</header>
+
+<main id="main" class="container main">
+  <h1>Admin</h1>
+  <p class="meta">Separate sign-in with a password and a two-factor code.</p>
+
+  <p class="stub-note">Build stub: admin sign-in and every admin action are not connected. Access is enforced on the server, not by this page.</p>
+
+  <section id="admin-signin" class="card" aria-labelledby="signin-heading">
+    <h2 id="signin-heading">Sign in</h2>
+    <form id="admin-signin-form" novalidate>
+      <div class="error-summary alert alert-error" role="alert" hidden></div>
+
+      <div class="field">
+        <label for="admin-email">Admin email address</label>
+        <input id="admin-email" name="email" type="email" autocomplete="username" inputmode="email" data-hint="admin-email-hint" aria-describedby="admin-email-hint">
+        <p id="admin-email-hint" class="hint">Use your admin email address.</p>
+        <p id="admin-email-error" class="field-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="admin-password">Password</label>
+        <input id="admin-password" name="password" type="password" autocomplete="current-password">
+        <p id="admin-password-error" class="field-error" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="admin-code">Two-factor code</label>
+        <input id="admin-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" data-hint="admin-code-hint" aria-describedby="admin-code-hint">
+        <p id="admin-code-hint" class="hint">Enter the code from your authenticator app.</p>
+        <p id="admin-code-error" class="field-error" hidden></p>
+      </div>
+
+      <button class="btn btn-block" type="submit">Sign in</button>
+      <p id="admin-status" class="status" role="status"></p>
+    </form>
+  </section>
+
+  <div id="admin-panels" hidden>
+    <nav aria-label="Admin sections">
+      <ul class="nav-list">
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#orders">Orders</a></li>
+        <li><a href="#coupons">Coupons</a></li>
+      </ul>
+    </nav>
+
+    <section id="dashboard" aria-labelledby="dashboard-heading">
+      <h2 id="dashboard-heading">Dashboard</h2>
+      <ul class="card-grid">
+        <li class="card"><p class="meta">Orders this week</p><p class="price">[count]</p></li>
+        <li class="card"><p class="meta">Refund requests open</p><p class="price">[count]</p></li>
+        <li class="card"><p class="meta">Devices in use</p><p class="price">[count]</p></li>
+      </ul>
+    </section>
+
+    <section id="courses" aria-labelledby="courses-heading">
+      <h2 id="courses-heading">Courses</h2>
+      <p>Course names are provisional. Change them here.</p>
+      <ul id="admin-course-list" class="card-list" aria-label="Course names"></ul>
+      <p id="course-status" class="status" role="status"></p>
+
+      <h3>Prices</h3>
+      <form id="price-form" novalidate>
+        <div class="error-summary alert alert-error" role="alert" hidden></div>
+        <div class="field">
+          <label for="price-in">India price (Rs)</label>
+          <input id="price-in" name="price_in" type="text" inputmode="numeric" autocomplete="off">
+          <p id="price-in-error" class="field-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="price-other">Other countries price (USD)</label>
+          <input id="price-other" name="price_other" type="text" inputmode="numeric" autocomplete="off">
+          <p id="price-other-error" class="field-error" hidden></p>
+        </div>
+        <button class="btn btn-secondary" type="submit">Save prices</button>
+        <p id="price-status" class="status" role="status"></p>
+      </form>
+    </section>
+
+    <section id="orders" aria-labelledby="orders-heading">
+      <h2 id="orders-heading">Orders</h2>
+      <form id="order-search-form" novalidate>
+        <div class="error-summary alert alert-error" role="alert" hidden></div>
+        <div class="field">
+          <label for="order-search">Search by email or order ID</label>
+          <input id="order-search" name="q" type="text" autocomplete="off" data-hint="order-search-hint" aria-describedby="order-search-hint">
+          <p id="order-search-hint" class="hint">Enter the full email address or the order ID.</p>
+          <p id="order-search-error" class="field-error" hidden></p>
+        </div>
+        <button class="btn btn-secondary" type="submit">Search</button>
+      </form>
+      <p id="order-status" class="status" role="status"></p>
+      <ul id="order-results" class="card-list" aria-label="Matching orders" hidden></ul>
+
+      <section id="order-detail" aria-labelledby="order-heading" hidden>
+        <h3 id="order-heading" tabindex="-1">Order</h3>
+        <dl class="facts">
+          <div><dt>Learner email</dt><dd id="order-email"></dd></div>
+          <div><dt>Course</dt><dd id="order-course"></dd></div>
+          <div><dt>Amount paid</dt><dd id="order-amount"></dd></div>
+          <div><dt>Purchase date</dt><dd id="order-date"></dd></div>
+          <div><dt>Days since purchase</dt><dd id="order-days"></dd></div>
+          <div><dt>Status</dt><dd id="order-status-value"></dd></div>
+        </dl>
+        <div id="order-refunded-full" class="alert alert-info" role="status" hidden>
+          <p>This order has already been refunded in full.</p>
+        </div>
+        <button id="open-refund" class="btn" type="button">Issue refund</button>
+      </section>
+
+      <section id="refund-review" aria-labelledby="refund-review-heading" hidden>
+        <h3 id="refund-review-heading" tabindex="-1">Issue a refund</h3>
+        <form id="refund-review-form" novalidate>
+          <div class="error-summary alert alert-error" role="alert" hidden></div>
+
+          <div class="field">
+            <label for="refund-amount">Refund amount</label>
+            <input id="refund-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" data-hint="refund-amount-hint" aria-describedby="refund-amount-hint">
+            <p id="refund-amount-hint" class="hint">The full amount is filled in. You can lower it.</p>
+            <p id="refund-amount-error" class="field-error" hidden></p>
+          </div>
+
+          <fieldset class="field">
+            <legend>Reason</legend>
+            <div class="radio-row">
+              <input id="refund-reason-course" name="refund-reason" type="radio" value="course" data-error-id="refund-reason-error">
+              <label for="refund-reason-course">Course will not load or play</label>
+            </div>
+            <div class="radio-row">
+              <input id="refund-reason-duplicate" name="refund-reason" type="radio" value="duplicate">
+              <label for="refund-reason-duplicate">Duplicate payment</label>
+            </div>
+            <div class="radio-row">
+              <input id="refund-reason-other" name="refund-reason" type="radio" value="other">
+              <label for="refund-reason-other">Other, add a note</label>
+            </div>
+            <p id="refund-reason-error" class="field-error" hidden></p>
+          </fieldset>
+
+          <div id="refund-window" class="alert alert-error" role="alert" hidden>
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div>
+              <p>This purchase is outside the 7-day refund period. Add a note explaining the exception to continue.</p>
+              <button id="refund-add-note" class="btn btn-secondary" type="button">Add note</button>
+            </div>
+          </div>
+
+          <div id="refund-note-field" class="field" hidden>
+            <label for="refund-note">Note</label>
+            <textarea id="refund-note" name="note" data-hint="refund-note-hint" aria-describedby="refund-note-hint"></textarea>
+            <p id="refund-note-hint" class="hint">The note is kept with the audit entry.</p>
+            <p id="refund-note-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="btn-row">
+            <button id="refund-review-submit" class="btn" type="submit">Review refund</button>
+            <button id="refund-review-back" class="btn btn-secondary" type="button">Back to order</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="refund-confirm" aria-labelledby="refund-confirm-heading" hidden>
+        <h3 id="refund-confirm-heading" tabindex="-1">Confirm refund</h3>
+        <form id="refund-confirm-form" novalidate>
+          <div class="error-summary alert alert-error" role="alert" hidden></div>
+          <p id="refund-confirm-text"></p>
+
+          <div class="field">
+            <label for="refund-code">Two-factor code</label>
+            <input id="refund-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" data-hint="refund-code-hint" aria-describedby="refund-code-hint">
+            <p id="refund-code-hint" class="hint">Enter a new code from your authenticator app.</p>
+            <p id="refund-code-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="btn-row">
+            <button id="refund-issue" class="btn" type="submit">Issue refund</button>
+            <button id="refund-go-back" class="btn btn-secondary" type="button">Go back</button>
+          </div>
+          <p id="refund-confirm-status" class="status" role="status"></p>
+        </form>
+      </section>
+
+      <div id="refund-result" class="alert alert-info" role="status" tabindex="-1" hidden>
+        <div>
+          <p id="refund-result-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="coupons" aria-labelledby="coupons-heading">
+      <h2 id="coupons-heading">Coupons</h2>
+      <p>[Coupon rules: to be confirmed by the owner]</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Grievance officer: Manish. Email: [GRIEVANCE_EMAIL]</p>
+  </div>
+</footer>
+<script src="js/app.js" defer></script>
+</body>
+</html>
