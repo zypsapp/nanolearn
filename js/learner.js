@@ -18,6 +18,7 @@
       if (!r.error) return { ok: true };
       return sb.auth.signUp({ email: email, password: password }).then(function (s) {
         if (s.data && s.data.session) return { ok: true, created: true };
+        if (s.data && s.data.user && !s.data.session) return { ok: false, msg: "Your account was created but could not be opened yet. Please email connect.nanolearn@gmail.com and we will switch it on." };
         return { ok: false, msg: /registered|exists/i.test((s.error || {}).message || "") ? "That email already has an account and the password is wrong." : "Could not sign in. Check your email and password." };
       });
     });
