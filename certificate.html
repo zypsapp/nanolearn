@@ -33,7 +33,7 @@
 </head>
 <body>
 <div class="actions"><button type="button" onclick="window.print()">Print or save as PDF</button></div>
-<div class="sheet">
+<div class="sheet"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font-size:110px;font-weight:700;color:rgba(53,35,104,.08);transform:rotate(-20deg)">SPECIMEN</div>
  <div class="frame"><div class="inner">
   <img class="logo" src="assets/nanolearn-logo.svg" alt="NanoLearn">
   <p class="kicker">Certificate of completion</p>
@@ -52,9 +52,7 @@
  </div></div>
 </div>
 <script>
-  var q = new URLSearchParams(location.search);
-  function set(id, key) { var v = q.get(key); if (v) document.getElementById(id).textContent = v; }
-  set('c-name','name'); set('c-course','course'); set('c-date','date'); set('c-id','id'); set('c-modules','modules');
+  // Specimen only. Real certificates will be filled from the database, never from the web address.
 </script>
 </body>
 </html>
