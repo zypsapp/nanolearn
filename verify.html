@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify a certificate | NanoLearn</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="verify">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><img src="assets/nanolearn-logo.svg" alt="NanoLearn home" height="40"></a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="index.html">Courses</a></li>
+        <li><a href="help.html">Help</a></li>
+        <li><a href="sign-in.html">Sign in</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="container main">
+  <h1>Verify a certificate</h1>
+  <p class="lede">Enter the certificate ID printed at the bottom right of the certificate.</p>
+
+  <div class="card">
+    <form id="verify-form" novalidate>
+      <div class="field">
+        <label for="cert-id">Certificate ID</label>
+        <input id="cert-id" name="id" type="text" placeholder="NL-2026-000123" autocomplete="off" aria-describedby="cert-hint" required>
+        <p id="cert-hint" class="hint">For example, NL-2026-000123.</p>
+      </div>
+      <button class="btn btn-block" type="submit">Verify</button>
+    </form>
+  </div>
+
+  <p id="verify-result" class="status" role="status" aria-live="polite"></p>
+  <p class="hint">A NanoLearn certificate shows course completion only. It is not a degree or a professional licence. To protect learners' privacy, we show only the first name and the initial of the last name.</p>
+</main>
+
+<footer class="site-footer">
+<p class="zyps-badge"><img src="assets/zypsapp-logo.png" alt="Zypsapp logo" width="28" height="28"> NanoLearn is a Zypsapp product.</p>
+  <div class="container">
+    <p>Grievance officer: Manish. Email: connect.nanolearn@gmail.com</p>
+    <p>NanoLearn is operated by Quality Group. GSTIN 02ANVPS6047B1ZW.</p>
+    <p><a href="help.html#refund-policy">Refund policy</a> &middot; <a href="help.html">Help</a> &middot; <a href="privacy.html">Privacy notice</a></p>
+  </div>
+</footer>
+<script>
+  // Fill these two values from Supabase > Project settings > API once the project exists.
+  // The publishable key is safe in public pages. Never put a secret key here.
+  var SUPABASE_URL = "";
+  var SUPABASE_PUBLISHABLE_KEY = "";
+
+  var form = document.getElementById('verify-form');
+  var out = document.getElementById('verify-result');
+  var q = new URLSearchParams(location.search).get('id');
+  if (q) document.getElementById('cert-id').value = q;
+
+  function show(msg) { out.textContent = msg; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var id = document.getElementById('cert-id').value.trim().toUpperCase();
+    if (!/^NL-\d{4}-\d{6}$/.test(id)) { show('That ID does not look right. It should look like NL-2026-000123.'); return; }
+    if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) { show('Certificate checking is not switched on yet. Please try again later.'); return; }
+    show('Checking...');
+    fetch(SUPABASE_URL + '/rest/v1/rpc/verify_certificate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_PUBLISHABLE_KEY, 'Authorization': 'Bearer ' + SUPABASE_PUBLISHABLE_KEY },
+      body: JSON.stringify({ p_id: id })
+    }).then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function (rows) {
+        if (!rows || !rows.length) { show('No certificate found with that ID.'); return; }
+        var c = rows[0];
+        show('Valid. ' + c.holder + ' completed "' + c.course + '" on ' + c.completed_on + '.');
+      })
+      .catch(function () { show('We could not check right now. Please try again later.'); });
+  });
+</script>
+</body>
+</html>
