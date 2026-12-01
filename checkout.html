@@ -40,7 +40,7 @@
         <p id="pay-email-hint" class="hint">Your receipt and course access come to this address.</p></div>
       <div class="field"><label for="pay-phone">Mobile number with country code</label>
         <input id="pay-phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required></div>
-      <div class="field"><label for="pay-coupon">Coupon code (optional)</label>
+      <div class="field"><label for="pay-coupon">Coupon or friend's referral code (optional)</label>
         <div class="row-inline"><input id="pay-coupon" type="text" autocomplete="off"><button id="apply" class="btn btn-secondary" type="button">Apply</button></div></div>
       <div class="consent">
         <label class="check"><input type="checkbox" id="pay-consent"> I am 18 or older. I accept the <a href="terms.html">terms</a> and the <a href="privacy.html">privacy notice</a>, and agree that NanoLearn may use my email and mobile number to give me this course.</label>
@@ -71,13 +71,16 @@
     return fetch(FN, { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); });
   }
-  var MSG = { course: "This course cannot be bought right now.", coupon: "That coupon is not valid, used up or expired.",
+  var MSG = { course: "This course cannot be bought right now.", coupon: "That code is not valid, used up or expired.",
+    coupon_owner: "That reward coupon belongs to another account. Use the email it was earned with.",
+    own_code: "You cannot use your own referral code. Share it with friends instead.",
+    not_new: "Referral codes are for a first purchase. Use a coupon from My courses instead.",
     email: "Enter a valid email address.", phone: "Enter your mobile number with country code, for example +91 98765 43210.",
     consent: "Tick the box to accept the terms and privacy notice.", gateway: "The payment page could not open. Please try again in a minute.",
     not_configured: "Payments are not switched on yet." };
   function rupees(a) { a = Number(a); return "Rs " + (a % 1 ? a.toFixed(2) : String(a)); }
   function quote() {
-    var code = $("pay-coupon").value.trim();
+    var code = $("pay-coupon").value.trim().toUpperCase();
     return call({ action: "quote", course: course, coupon: code || null }).then(function (x) {
       if (!x.ok) { $("pay-status").textContent = MSG[x.j.error] || "Something went wrong."; return false; }
       $("co-title").textContent = x.j.title;
@@ -88,6 +91,7 @@
       return true;
     }).catch(function () { $("pay-status").textContent = "Could not reach the payment service. Check your connection."; });
   }
+  var pre = new URLSearchParams(location.search).get("ref"); try { pre = pre || localStorage.getItem("nl_ref"); } catch (e) {} if (pre) $("pay-coupon").value = pre.toUpperCase();
   quote();
   $("apply").addEventListener("click", quote);
   $("pay-form").addEventListener("submit", function (e) {
@@ -96,7 +100,7 @@
     $("pay-btn").disabled = true; $("pay-status").textContent = "Opening the secure payment page...";
     if (window.NLTrack) NLTrack("buy_click", course);
     call({ action: "create", course: course, email: $("pay-email").value, phone: $("pay-phone").value,
-           coupon: $("pay-coupon").value.trim() || null, consent: true }).then(function (x) {
+           coupon: $("pay-coupon").value.trim().toUpperCase() || null, consent: true }).then(function (x) {
       if (!x.ok) { $("pay-btn").disabled = false; $("pay-status").textContent = MSG[x.j.error] || "Something went wrong."; return; }
       if (x.j.mode === "sandbox") $("mode-note").hidden = false;
       Cashfree({ mode: x.j.mode }).checkout({ paymentSessionId: x.j.payment_session_id, redirectTarget: "_self" });

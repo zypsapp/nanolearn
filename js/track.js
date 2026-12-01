@@ -19,6 +19,8 @@
   window.NLTrack = function (type, slug) { rpc("log_event", { p_session: sid, p_type: type, p_page: location.pathname.slice(0, 80), p_course: slug || course }); };
   window.NLFeedback = function (data) { return fetch(URL_ + "/rest/v1/rpc/submit_feedback", { method: "POST",
     headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY }, body: JSON.stringify(data) }); };
+  // Remember a friend's referral code from a shared link, for checkout.
+  try { var ref = new URLSearchParams(location.search).get("ref"); if (ref && /^NL-[A-Z0-9]{6}$/i.test(ref)) localStorage.setItem("nl_ref", ref.toUpperCase()); } catch (e) {}
   if (/^admin/.test(file)) return;            // never track admin pages
   NLTrack("page_view");
   if (course) NLTrack("course_view");

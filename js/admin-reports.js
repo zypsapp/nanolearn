@@ -87,7 +87,23 @@
         "No feedback yet.");
     });
     if (can("analytics")) analytics();
-    if (can("coupons")) coupons();
+    if (can("coupons")) { coupons(); refSettings(); }
+    function refSettings() {
+      sb.from("settings").select("*").then(function (x) {
+        (x.data || []).forEach(function (s) {
+          if (s.key === "referral_new_percent") $("ref-new-pct").value = s.value;
+          if (s.key === "referral_reward_percent") $("ref-reward-pct").value = s.value;
+        });
+      });
+    }
+    $("ref-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var a = +$("ref-new-pct").value, b = +$("ref-reward-pct").value;
+      if (!(a >= 0 && a <= 100 && b >= 0 && b <= 100)) { $("lib-status").textContent = "Percentages must be between 0 and 100."; return; }
+      Promise.all([sb.from("settings").update({ value: String(a) }).eq("key", "referral_new_percent"),
+                   sb.from("settings").update({ value: String(b) }).eq("key", "referral_reward_percent")])
+        .then(function (x) { $("lib-status").textContent = (x[0].error || x[1].error) ? "Could not save the referral settings." : "Referral settings saved."; });
+    });
     if (can("staff")) staff();
 
     var LABEL = { library: "Library", analytics: "Analytics", coupons: "Coupons", licences: "Licences", completions: "Completions", feedback: "Feedback" };

@@ -109,6 +109,14 @@
     <section id="coupons" data-perm="coupons" aria-labelledby="cp-h">
       <h2 id="cp-h">Coupons</h2>
       <p>Each coupon gives one course. Referral coupons are created automatically once payments run; you can also make your own here.</p>
+      <form id="ref-form" class="card" novalidate>
+        <h3>Referral programme</h3>
+        <p class="hint">Every buyer gets a code to share. These apply to all new referrals.</p>
+        <div class="field"><label for="ref-new-pct">Friend's discount on their first course (%)</label><input id="ref-new-pct" type="number" min="0" max="100"></div>
+        <div class="field"><label for="ref-reward-pct">Reward coupon for the person who shared (% off their next course)</label><input id="ref-reward-pct" type="number" min="0" max="100"></div>
+        <button class="btn" type="submit">Save referral settings</button>
+      </form>
+      <h3>Create a coupon</h3>
       <form id="cp-form" novalidate>
         <div class="field"><label for="cp-code">Code (capital letters, numbers, dashes)</label><input id="cp-code" type="text" autocomplete="off"></div>
         <div class="field"><label for="cp-pct">Percent off</label><input id="cp-pct" type="number" min="1" max="100" value="20"></div>

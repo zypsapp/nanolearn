@@ -48,23 +48,58 @@ const EMAIL = /^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,}$/;
 const PHONE = /^\+?[0-9 ]{10,16}$/;
 const SLUG = /^[a-z0-9-]{3,80}$/;
 
-async function priceFor(courseSlug: string, couponCode: string | null) {
+async function setting(key: string, fallback: number) {
+  const r = (await db(`settings?key=eq.${key}&select=value`))[0];
+  const n = Number(r?.value);
+  return Number.isFinite(n) && n >= 0 && n <= 100 ? n : fallback;
+}
+
+async function priceFor(courseSlug: string, couponCode: string | null, email = "") {
   const course = (await db(`courses?slug=eq.${courseSlug}&select=slug,title,status`))[0];
   if (!course) return { error: "course" };
   // While testing, review courses can be bought. In production only live courses.
   if (PROD && course.status !== "live") return { error: "course" };
-  let amount = PRICE_INR, coupon = null;
+  let amount = PRICE_INR, coupon = null, referral = null;
   if (couponCode) {
     const c = (await db(`coupons?code=eq.${encodeURIComponent(couponCode)}&select=*`))[0];
     const today = new Date().toISOString().slice(0, 10);
-    if (!c || !c.active || c.used_count >= c.max_uses || (c.expires_on && c.expires_on < today)) return { error: "coupon" };
-    amount = Math.round(PRICE_INR * (100 - c.percent_off)) / 100;
-    coupon = c.code;
+    if (c) {
+      if (!c.active || c.used_count >= c.max_uses || (c.expires_on && c.expires_on < today)) return { error: "coupon" };
+      if (c.kind === "referral" && email && c.owner_email && c.owner_email.toLowerCase() !== email) return { error: "coupon_owner" };
+      amount = Math.round(PRICE_INR * (100 - c.percent_off)) / 100;
+      coupon = c.code;
+    } else {
+      // A friend's referral code: a discount on a first purchase only, and never your own code.
+      const r = (await db(`referral_codes?code=eq.${encodeURIComponent(couponCode)}&select=code,email`))[0];
+      if (!r) return { error: "coupon" };
+      if (email) {
+        if (r.email === email) return { error: "own_code" };
+        const before = await db(`orders?learner_email=eq.${encodeURIComponent(email)}&status=eq.paid&select=id&limit=1`);
+        if (before.length) return { error: "not_new" };
+      }
+      const pct = await setting("referral_new_percent", 20);
+      amount = Math.round(PRICE_INR * (100 - pct)) / 100;
+      referral = r.code;
+    }
   }
   const base = Math.max(1, amount);                       // Cashfree minimum is Rs 1
   const gst = Math.round(base * GST_RATE * 100) / 100;
   const total = Math.round((base + gst) * 100) / 100;
-  return { course, base, gst, amount: total, coupon };
+  return { course, base, gst, amount: total, coupon, referral };
+}
+
+async function rewardReferrer(order: Record<string, unknown>) {
+  if (!order.referral_code) return;
+  const r = (await db(`referral_codes?code=eq.${encodeURIComponent(String(order.referral_code))}&select=email`))[0];
+  if (!r) return;
+  const already = await db(`coupons?from_order=eq.${encodeURIComponent(String(order.id))}&select=code`);
+  if (already.length) return;
+  const pct = await setting("referral_reward_percent", 20);
+  if (pct <= 0) return;
+  const code = "R-" + crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase();
+  await db("coupons", { method: "POST", body: JSON.stringify({
+    code, kind: "referral", percent_off: pct, max_uses: 1, owner_email: r.email, from_order: order.id,
+  }) });
 }
 
 async function confirm(orderId: string) {
@@ -82,6 +117,7 @@ async function confirm(orderId: string) {
     if (updated?.length && order.coupon_code) {
       await db(`rpc/use_coupon`, { method: "POST", body: JSON.stringify({ p_code: order.coupon_code }) });
     }
+    if (updated?.length) await rewardReferrer(order);
     return { status: "paid", course: order.course_slug };
   }
   if (["EXPIRED", "TERMINATED"].includes(o.order_status)) {
@@ -133,9 +169,9 @@ async function handle(req: Request): Promise<Response> {
     const slug = String(body.course ?? ""), email = String(body.email ?? "").trim().toLowerCase();
     const phone = String(body.phone ?? "").replace(/\s/g, ""), code = body.coupon ? String(body.coupon).trim().toUpperCase() : null;
     if (!SLUG.test(slug)) return json({ error: "course" }, 400);
-    const p = await priceFor(slug, code);
+    const p = await priceFor(slug, code, body.action === "create" ? email : "");
     if (p.error) return json({ error: p.error }, 400);
-    if (body.action === "quote") return json({ base: p.base, gst: p.gst, amount: p.amount, currency: "INR", title: p.course.title, coupon: p.coupon });
+    if (body.action === "quote") return json({ base: p.base, gst: p.gst, amount: p.amount, currency: "INR", title: p.course.title, coupon: p.coupon ?? p.referral });
 
     if (!EMAIL.test(email)) return json({ error: "email" }, 400);
     if (!PHONE.test(phone)) return json({ error: "phone" }, 400);
@@ -144,7 +180,7 @@ async function handle(req: Request): Promise<Response> {
     const id = "NL" + Date.now().toString(36).toUpperCase() + crypto.randomUUID().slice(0, 6).toUpperCase();
     await db("orders", { method: "POST", body: JSON.stringify({
       id, learner_email: email, learner_phone: phone, course_slug: slug, amount: p.amount, base_amount: p.base, gst_amount: p.gst, currency: "INR",
-      coupon_code: p.coupon, status: "pending",
+      coupon_code: p.coupon, referral_code: p.referral, status: "pending",
     }) });
     const r = await cf("/orders", { method: "POST", body: JSON.stringify({
       order_id: id, order_amount: p.amount, order_currency: "INR",

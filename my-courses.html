@@ -30,6 +30,14 @@
   <div class="who-row"><h1>My courses</h1><button id="out" class="btn btn-secondary" type="button">Sign out</button></div>
   <p id="my-status" class="status" role="status">Loading...</p>
   <ul id="my-list" class="my-rows" aria-label="Your courses"></ul>
+  <section id="ref" class="card ref-card" hidden aria-labelledby="ref-h">
+    <h2 id="ref-h">Share a course, both of you save</h2>
+    <p>Your friend gets <strong id="ref-new"></strong> off their first course with your code. When they buy, you get a coupon for <strong id="ref-reward"></strong> off your next course. Every friend who buys earns you another coupon.</p>
+    <p class="ref-code-row">Your code: <strong id="ref-code" class="ref-code"></strong> <button id="ref-copy" class="btn btn-secondary" type="button">Copy link</button> <a id="ref-wa" class="btn btn-secondary" target="_blank" rel="noopener">Share on WhatsApp</a></p>
+    <p id="ref-count" class="meta"></p>
+    <h3>Your reward coupons</h3>
+    <ul id="ref-coupons" class="ref-coupons"></ul>
+  </section>
   <p id="my-empty" hidden>You have no courses yet. <a href="index.html#catalogue">Browse the courses</a>. If you paid with another email, sign in with that one.</p>
 </main>
 <footer class="site-footer">
@@ -46,6 +54,22 @@
 (function () {
   var L = NLL, $ = L.$;
   $("out").addEventListener("click", L.signOut);
+  function showReferral() {
+    var sb = L.sb;
+    Promise.all([sb.rpc("my_referral_code"), sb.rpc("my_coupons"), sb.rpc("my_referral_count"), sb.rpc("referral_terms")]).then(function (r) {
+      var code = r[0].data; if (!code) return;
+      var terms = r[3].data || {};
+      $("ref").hidden = false; $("ref-code").textContent = code;
+      $("ref-new").textContent = (terms.new_percent || 20) + "%"; $("ref-reward").textContent = (terms.reward_percent || 20) + "%";
+      var link = location.origin + "/index.html?ref=" + code;
+      $("ref-copy").onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(function () { $("ref-copy").textContent = "Link copied"; }, function () { prompt("Copy this link:", link); }); };
+      $("ref-wa").href = "https://wa.me/?text=" + encodeURIComponent("I am learning on NanoLearn: short practical courses. Use my code " + code + " for a discount on your first course: " + link);
+      var n = r[2].data || 0; $("ref-count").textContent = n ? n + (n === 1 ? " friend has" : " friends have") + " bought with your code." : "No friends have used your code yet.";
+      var ul = $("ref-coupons"), cs = r[1].data || [];
+      if (!cs.length) { var li0 = document.createElement("li"); li0.className = "meta"; li0.textContent = "None yet."; ul.appendChild(li0); }
+      cs.forEach(function (c) { var li = document.createElement("li"); li.textContent = c.code + ": " + c.percent_off + "% off one course" + (c.used ? " (used)" : ""); ul.appendChild(li); });
+    });
+  }
   L.requireUser().then(function () {
     L.sb.rpc("my_courses").then(function (r) {
       $("my-status").textContent = "";
@@ -65,6 +89,7 @@
         li.appendChild(h); li.appendChild(p); li.appendChild(bar); li.appendChild(act);
         $("my-list").appendChild(li);
       });
+      showReferral();
     });
   });
 })();
