@@ -718,3 +718,16 @@ h1, h2 { font-weight: 600; letter-spacing: -0.015em; }
 .lx-next-k { color: var(--gold); margin: 0 0 6px; font-weight: 600; }
 .lx-next-t { font-family: var(--display); font-size: 22px; color: #fff; margin: 0 0 18px; line-height: 1.35; }
 @media (max-width: 600px) { .lx-slide { flex-direction: column; align-items: flex-start; padding: 20px; aspect-ratio: auto; } .lx-slide-n { font-size: 56px; } }
+
+/* Lesson blocks built from the course outlines (tools/coursekit.py) */
+.lesson-body .lesson-goal { color: var(--ink-2); }
+.lesson-body .nl-hook { border-left: 4px solid var(--primary); padding: var(--s3) var(--s4); background: var(--surface); margin: var(--s4) 0; }
+.lesson-body .nl-hook p { margin: 0; }
+.lesson-body .nl-promise { margin: var(--s5) 0; }
+.lesson-body .nl-rule, .lesson-body .nl-mistake { border-radius: var(--radius); padding: var(--s4) var(--s5); margin: var(--s4) 0; }
+.lesson-body .nl-rule { background: var(--primary); color: var(--white); }
+.lesson-body .nl-mistake { background: var(--warning-tint); color: var(--warning); }
+.lesson-body .nl-rule p, .lesson-body .nl-mistake p { margin: 0 0 var(--s2); }
+.lesson-body .nl-rule p:last-child, .lesson-body .nl-mistake p:last-child { margin-bottom: 0; }
+.lesson-body .nl-answer summary { color: var(--primary); }
+.lesson-body .nl-next { margin-top: var(--s6); padding-top: var(--s4); border-top: 1px solid var(--divider); color: var(--ink-2); }
