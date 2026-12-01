@@ -12,13 +12,14 @@ insert into public.course_modules(course_slug, module_no, title, minutes, body_h
 <p>Gemini replies to your question in a confident, neat paragraph. What do you do?</p>
 <ul><li>A. Use it straight away. It sounds sure.</li><li>B. Check the names, numbers and dates first.</li><li>C. Ask a search engine instead.</li></ul>
 <details class="nl-answer"><summary>See the answer</summary><p><strong>Answer:</strong> B. Check the names, numbers and dates first.</p><p>Yes. Gemini can sound certain and still be wrong, so the check is yours.</p></details>
-<h3 class="lesson-h">Try it on screen</h3>
+<h3 class="lesson-h">Try it yourself</h3>
 <ul><li>Open your browser and go to gemini.google.com. You can start without signing in.</li><li>Find the box at the bottom of the page. Whatever you type there is called a prompt.</li><li>Type: "I run a small stationery shop. List five tasks I should finish before the lunch rush, in order."</li><li>Tap Submit and read the reply.</li><li>Want something different? Type a follow-up in the same chat, like "Make it four tasks, and put the bank visit first."</li></ul>
 <p>Signing in comes later, when you want to save chats or upload a file.</p>
+<p>Apps change their buttons from time to time. If your screen looks different, look for the nearest match, or write to connect.nanolearn@gmail.com and we'll update this lesson.</p>
 <h3 class="lesson-h">The rule</h3>
 <div class="nl-rule"><p><strong>Every reply is a first draft.</strong></p><p>It's quick and often right, and you're the one who decides what goes out.</p></div>
 <h3 class="lesson-h">Real examples</h3>
-<p><strong>Meenakshi's morning list.</strong> Meenakshi runs a stationery shop near two schools. She typed the prompt from the screen recording. Gemini gave her five tasks, including "pack online orders". She doesn't sell online. She crossed it out, kept the other four, and wrote "check cash float" in its place.</p>
+<p><strong>Meenakshi's morning list.</strong> Meenakshi runs a stationery shop near two schools. She typed the prompt from the steps above. Gemini gave her five tasks, including "pack online orders". She doesn't sell online. She crossed it out, kept the other four, and wrote "check cash float" in its place.</p>
 <details><summary>Tarun's word problem</summary><p>Tarun is in his second year of B.Com and his loan chapter kept saying "interest rate". He typed: "Explain the word 'interest rate' in plain words. Use one simple example." The answer matched his textbook, so he copied it into his notes and then rewrote it in his own words for the exam.</p></details>
 <details><summary>Joseph's afternoon</summary><p>Joseph is a plumber in Kochi with three jobs after lunch. He typed: "I have three jobs this afternoon. Make a plan for the next two hours, as a list with times." Gemini put the Kaloor job first. Joseph knew that client is never home before four, so he moved it to the end and left.</p></details>
 <h3 class="lesson-h">The common mistake</h3>
@@ -45,8 +46,9 @@ insert into public.course_modules(course_slug, module_no, title, minutes, body_h
 <p>Which part tells Gemini to keep it "under 30 words, as a list"?</p>
 <ul><li>A. Who you are</li><li>B. The facts</li><li>C. The shape</li></ul>
 <details class="nl-answer"><summary>See the answer</summary><p><strong>Answer:</strong> C. The shape</p><p>Yes. Length, list or table, and tone all belong in the shape.</p></details>
-<h3 class="lesson-h">Try it on screen</h3>
+<h3 class="lesson-h">Try it yourself</h3>
 <ul><li>Type "Write a sign for my shop" and submit it. Notice how much Gemini had to guess.</li><li>Click Edit text beside your prompt.</li><li>Replace it with: "I run a stationery shop. Write a two-line door sign that says we are closed Sunday for stock count and open Monday at 9 am. Friendly, under 30 words."</li><li>Click Update. Gemini writes the reply again from your new prompt.</li><li>Read it. If one thing is off, edit again and change only that.</li></ul>
+<p>Apps change their buttons from time to time. If your screen looks different, look for the nearest match, or write to connect.nanolearn@gmail.com and we'll update this lesson.</p>
 <h3 class="lesson-h">The rule</h3>
 <div class="nl-rule"><p><strong>Who, what, facts, shape.</strong></p><p>If you leave a gap, Gemini fills it with a guess.</p></div>
 <h3 class="lesson-h">Real examples</h3>
@@ -78,8 +80,9 @@ insert into public.course_modules(course_slug, module_no, title, minutes, body_h
 <p>Your draft says "Your order will arrive on Thursday." You haven't confirmed Thursday. What now?</p>
 <ul><li>A. Send it. Thursday is likely.</li><li>B. Ask Gemini to write "we will confirm by Thursday evening" instead.</li><li>C. Delete the whole draft.</li></ul>
 <details class="nl-answer"><summary>See the answer</summary><p><strong>Answer:</strong> B. Ask Gemini to write "we will confirm by Thursday evening" instead.</p><p>Yes. Only promise what you've actually confirmed.</p></details>
-<h3 class="lesson-h">Try it on screen</h3>
+<h3 class="lesson-h">Try it yourself</h3>
 <ul><li>Type: "Turn these notes into a polite email to a customer. Keep it under 120 words. Do not promise a date. Write 'we will confirm by Thursday evening' instead."</li><li>On the next line paste your notes, for example: "order late, sorry, new date Thurs maybe Fri, refund if they want."</li><li>Submit and read the draft.</li><li>Type a follow-up such as "friendlier and shorter".</li><li>Compare the draft with your notes, line by line, before you copy it.</li></ul>
+<p>Apps change their buttons from time to time. If your screen looks different, look for the nearest match, or write to connect.nanolearn@gmail.com and we'll update this lesson.</p>
 <h3 class="lesson-h">The rule</h3>
 <div class="nl-rule"><p><strong>Gemini drafts. You promise.</strong></p><p>Nothing goes out that you haven't checked against your own notes.</p></div>
 <h3 class="lesson-h">Real examples</h3>
@@ -111,12 +114,13 @@ insert into public.course_modules(course_slug, module_no, title, minutes, body_h
 <p>Gemini gives you a table of 20 prices from your supplier's PDF. What's the sensible next step?</p>
 <ul><li>A. Copy all 20 into your order.</li><li>B. Check three of them against the PDF.</li><li>C. Ask Gemini if it's sure.</li></ul>
 <details class="nl-answer"><summary>See the answer</summary><p><strong>Answer:</strong> B. Check three of them against the PDF.</p><p>Yes. A quick spot-check catches most mistakes in a minute.</p></details>
-<h3 class="lesson-h">Try it on screen</h3>
+<h3 class="lesson-h">Try it yourself</h3>
 <ul><li>Sign in at gemini.google.com.</li><li>Click Add files and choose your file. Follow the steps on your screen.</li><li>Type: "Using only the attached file, make a table with item name, unit price and minimum order. If a value is missing, write 'not listed'."</li><li>Submit and read the table.</li><li>Open your original file and find three of the numbers. Mark each one right or wrong.</li></ul>
+<p>Apps change their buttons from time to time. If your screen looks different, look for the nearest match, or write to connect.nanolearn@gmail.com and we'll update this lesson.</p>
 <h3 class="lesson-h">The rule</h3>
 <div class="nl-rule"><p><strong>Taste three spoons before you serve.</strong></p><p>Check three numbers from every summary against the original.</p></div>
 <h3 class="lesson-h">Real examples</h3>
-<p><strong>Meenakshi's supplier list.</strong> She uploaded the PDF and used the prompt from the screen recording. The table came back with two rows marked "not listed". She checked three rows against the PDF and found one price was wrong: Gemini had read ₹48 as ₹84. She fixed it in her own sheet before placing the order.</p>
+<p><strong>Meenakshi's supplier list.</strong> She uploaded the PDF and used the prompt from the steps above. The table came back with two rows marked "not listed". She checked three rows against the PDF and found one price was wrong: Gemini had read ₹48 as ₹84. She fixed it in her own sheet before placing the order.</p>
 <details><summary>Kabir's reading notes</summary><p>Kabir is a college student with a 20-page public article as a PDF. He typed: "Using only the attached file, give me five bullet points on the main ideas." He checked three points against the article's pages. One wasn't in the article at all. He deleted it and kept the other four.</p></details>
 <details><summary>Leela at the library</summary><p>Leela works at a public library and had the summer reading schedule as a file. She asked for a table of event, date and time, and got eight rows. One time was wrong when she checked. She fixed that row and printed the table for the front desk.</p></details>
 <h3 class="lesson-h">The common mistake</h3>
@@ -144,8 +148,9 @@ insert into public.course_modules(course_slug, module_no, title, minutes, body_h
 <p>You need to print the stock sheet for the shop wall. Which file type should you ask for?</p>
 <ul><li>A. .pdf</li><li>B. .csv</li><li>C. No file, a screenshot is fine.</li></ul>
 <details class="nl-answer"><summary>See the answer</summary><p><strong>Answer:</strong> A. .pdf</p><p>Yes. A .pdf prints the same on any printer.</p></details>
-<h3 class="lesson-h">Try it on screen</h3>
-<ul><li>Sign in at gemini.google.com.</li><li>Below the box, click Add Files, then choose Canvas.</li><li>Type: "Create a one-page weekly stock check. Include a table with item, count, reorder level and order-by date."</li><li>Click into the table and correct one item name yourself.</li><li>Highlight one sentence and ask Gemini to make it shorter.</li><li>Type: "Give me this as a .pdf."</li><li>Open the file and check every date.</li></ul>
+<h3 class="lesson-h">Try it yourself</h3>
+<ul><li>Sign in at gemini.google.com.</li><li>Below the box, click Add files, then choose Canvas.</li><li>Type: "Create a one-page weekly stock check. Include a table with item, count, reorder level and order-by date."</li><li>Click into the table and correct one item name yourself.</li><li>Highlight one sentence and ask Gemini to make it shorter.</li><li>Type: "Give me this as a .pdf."</li><li>Open the file and check every date.</li></ul>
+<p>Apps change their buttons from time to time. If your screen looks different, look for the nearest match, or write to connect.nanolearn@gmail.com and we'll update this lesson.</p>
 <h3 class="lesson-h">The rule</h3>
 <div class="nl-rule"><p><strong>Canvas builds the page. You sign it off.</strong></p><p>Read every row and date before it goes on the wall.</p></div>
 <h3 class="lesson-h">Real examples</h3>
@@ -242,8 +247,9 @@ insert into public.course_modules(course_slug, module_no, title, minutes, body_h
 <p>You're writing next month's price list and will keep working on it all week. Which chat?</p>
 <ul><li>A. A normal chat</li><li>B. A Temporary Chat</li></ul>
 <details class="nl-answer"><summary>See the answer</summary><p><strong>Answer:</strong> A. A normal chat</p><p>Yes. A normal chat stays in your history so you can come back to it.</p></details>
-<h3 class="lesson-h">Try it on screen</h3>
+<h3 class="lesson-h">Try it yourself</h3>
 <ul><li>Open ChatGPT in your browser or the app and sign in. If you don't have an account yet, make one first.</li><li>Choose New chat.</li><li>Type: "Say hello, and tell me in one sentence what you can help me with." Send it and read the reply.</li><li>Ask one follow-up about what it said. That loop, send, read, ask again, is the one you'll use all course.</li><li>Now start a Temporary Chat, ask the same thing, and look at your history. The temporary one isn't there.</li></ul>
+<p>Apps change their buttons from time to time. If your screen looks different, look for the nearest match, or write to connect.nanolearn@gmail.com and we'll update this lesson.</p>
 <h3 class="lesson-h">The rule</h3>
 <div class="nl-rule"><p><strong>Keep it? Normal chat. One-off? Temporary Chat.</strong></p><p>And temporary still means OpenAI may keep a copy for up to 30 days.</p></div>
 <h3 class="lesson-h">Real examples</h3>
@@ -275,8 +281,9 @@ insert into public.course_modules(course_slug, module_no, title, minutes, body_h
 <p>"Keep it under 70 words, warm and direct." Which part is that?</p>
 <ul><li>A. Task</li><li>B. Context</li><li>C. Format</li></ul>
 <details class="nl-answer"><summary>See the answer</summary><p><strong>Answer:</strong> C. Format</p><p>Yes. Length and tone are format.</p></details>
-<h3 class="lesson-h">Try it on screen</h3>
+<h3 class="lesson-h">Try it yourself</h3>
 <ul><li>Send a vague request: "Write a post about my sale." Look at how general it is.</li><li>Now send: "Write an Instagram post for my bookshop's Saturday sale. Children's books are 20 percent off, from 10 am to 2 pm. Keep it under 50 words. Make it cheerful. End with a line inviting people to visit."</li><li>Compare the two replies.</li><li>Check the discount and the times against what you actually planned.</li></ul>
+<p>Apps change their buttons from time to time. If your screen looks different, look for the nearest match, or write to connect.nanolearn@gmail.com and we'll update this lesson.</p>
 <h3 class="lesson-h">The rule</h3>
 <div class="nl-rule"><p><strong>Task, context, format.</strong></p><p>A vague request gets a general answer. Tell it what, who for, and how.</p></div>
 <h3 class="lesson-h">Real examples</h3>
@@ -308,8 +315,9 @@ insert into public.course_modules(course_slug, module_no, title, minutes, body_h
 <p>You want to see what ChatGPT guessed without being told. Which follow-up?</p>
 <ul><li>A. "Make it warmer."</li><li>B. "List the assumptions you made."</li><li>C. "Give me three versions."</li></ul>
 <details class="nl-answer"><summary>See the answer</summary><p><strong>Answer:</strong> B. "List the assumptions you made."</p><p>Yes. It shows you the guesses, so you can correct them.</p></details>
-<h3 class="lesson-h">Try it on screen</h3>
+<h3 class="lesson-h">Try it yourself</h3>
 <ul><li>Type: "I need a four-week class plan for beginners."</li><li>Follow up: "Remove any pose that needs equipment."</li><li>Follow up: "Cut each week to three lines."</li><li>Follow up: "What did you assume about class length?"</li><li>Correct anything it got wrong in one more message.</li></ul>
+<p>Apps change their buttons from time to time. If your screen looks different, look for the nearest match, or write to connect.nanolearn@gmail.com and we'll update this lesson.</p>
 <h3 class="lesson-h">The rule</h3>
 <div class="nl-rule"><p><strong>Don't start over. Follow up.</strong></p><p>And when the topic changes, start a fresh chat.</p></div>
 <h3 class="lesson-h">Real examples</h3>
@@ -442,8 +450,9 @@ insert into public.course_modules(course_slug, module_no, title, minutes, body_h
 <p>You turned Gmail off for this chat. Is Claude still signed in to your Gmail?</p>
 <ul><li>A. Yes, only Disconnect signs it out.</li><li>B. No, it's signed out now.</li></ul>
 <details class="nl-answer"><summary>See the answer</summary><p><strong>Answer:</strong> A. Yes, only Disconnect signs it out.</p><p>Yes. The per-chat switch only controls this chat.</p></details>
-<h3 class="lesson-h">Try it on screen</h3>
+<h3 class="lesson-h">Try it yourself</h3>
 <ul><li>In Claude, choose Customize, then Connectors.</li><li>Select Connect next to Gmail, sign in to Google, read the permissions and approve.</li><li>Do the same for Google Drive.</li><li>Start a new chat. Tap the plus sign, choose Connectors and turn Gmail on.</li><li>Ask: "Find emails about the spring price list and summarise what changed."</li><li>Open one of the linked emails and check the answer against it.</li><li>In another chat, turn Drive on and ask: "Find the most recent price sheet in my Drive and tell me the rate for the standard service."</li></ul>
+<p>Apps change their buttons from time to time. If your screen looks different, look for the nearest match, or write to connect.nanolearn@gmail.com and we'll update this lesson.</p>
 <h3 class="lesson-h">What Gmail can and can't do</h3>
 <p>Anthropic's Gmail help page calls the connector read-only: Claude can search and read your email, but can't create, send or change it. Their main help article on Google Workspace connectors describes approval prompts before send and reply actions. The two pages don't agree. Until they do, use Claude to read and draft, and send your mail yourself.</p>
 <p>Two practical limits. Attachments over about 12 MB can't be opened. And large mailboxes can be slow. If you get an error, ask a narrower question with a date range or a sender's name.</p>
@@ -512,8 +521,9 @@ insert into public.course_modules(course_slug, module_no, title, minutes, body_h
 <p>You opened a sheet, but Claude isn't in the Extensions menu. What first?</p>
 <ul><li>A. Reinstall Google Chrome.</li><li>B. Reload the page.</li><li>C. Give up on the add-on.</li></ul>
 <details class="nl-answer"><summary>See the answer</summary><p><strong>Answer:</strong> B. Reload the page.</p><p>Yes. Anthropic's help page says to reload the file if Claude doesn't appear.</p></details>
-<h3 class="lesson-h">Try it on screen</h3>
+<h3 class="lesson-h">Try it yourself</h3>
 <ul><li>Make a copy of your sheet and work on the copy.</li><li>Go to Extensions, then Claude, then Open Claude.</li><li>Check the mode menu says Ask before edits.</li><li>Ask: "What does column F calculate?"</li><li>Ask: "Make a summary tab of monthly totals by category."</li><li>Look at the change Claude proposes before you accept it.</li><li>To undo, open version history and go back to the earlier version.</li></ul>
+<p>Apps change their buttons from time to time. If your screen looks different, look for the nearest match, or write to connect.nanolearn@gmail.com and we'll update this lesson.</p>
 <h3 class="lesson-h">The safe setting and the limits</h3>
 <p>The mode menu in the side panel starts on Ask before edits. There's also Accept all edits. Keep the first until you trust a task. Changes show up in version history, Google's record of earlier saved versions, so you can undo them there.</p>
 <p>Some limits to plan around. It works only on the file you opened, and it can't share the file or change who owns it. Keep the side panel open while Claude works: close it and the task stops. One action can run for up to six minutes, so split big jobs into stages. It can't create triggers, custom menus or scheduled refreshes. It can't read or edit connected sheets that use BigQuery, so copy those rows into a normal tab first. And it doesn't work on Word, Excel or PowerPoint files, so convert them to Google formats first.</p>
@@ -582,8 +592,9 @@ insert into public.course_modules(course_slug, module_no, title, minutes, body_h
 <p>You want to be sure Google won't let Claude sign in with your account again. Where do you go?</p>
 <ul><li>A. myaccount.google.com/connections</li><li>B. Gmail's spam folder</li><li>C. Claude's chat history</li></ul>
 <details class="nl-answer"><summary>See the answer</summary><p><strong>Answer:</strong> A. myaccount.google.com/connections</p><p>Yes. Open the Claude connection there and choose Delete all connections.</p></details>
-<h3 class="lesson-h">Try it on screen</h3>
+<h3 class="lesson-h">Try it yourself</h3>
 <ul><li>In Claude, go to Customize, then Connectors.</li><li>Select the service and choose Disconnect. Use Remove, in the three-dot menu, to take it off completely.</li><li>Go to myaccount.google.com/connections.</li><li>Find Claude, open its settings and choose Delete all connections.</li><li>Delete any chats that pulled in files you'd rather not keep.</li><li>Write the date in your access log.</li></ul>
+<p>Apps change their buttons from time to time. If your screen looks different, look for the nearest match, or write to connect.nanolearn@gmail.com and we'll update this lesson.</p>
 <h3 class="lesson-h">The rule</h3>
 <div class="nl-rule"><p><strong>Check access every month, and every time someone leaves.</strong></p><p>Disconnect in Claude, delete in Google, and write the date down.</p></div>
 <h3 class="lesson-h">Real examples</h3>
@@ -894,9 +905,10 @@ insert into public.course_modules(course_slug, module_no, title, minutes, body_h
 <p>You use Outlook every day for work email. Does this swap replace it?</p>
 <ul><li>A. Yes, Google Docs handles email.</li><li>B. No, this swap covers documents and spreadsheets only.</li></ul>
 <details class="nl-answer"><summary>See the answer</summary><p><strong>Answer:</strong> B. No, this swap covers documents and spreadsheets only.</p><p>Yes. If you rely on Outlook, keep Microsoft 365 for now or find a separate email swap.</p></details>
-<h3 class="lesson-h">Try it on screen</h3>
+<h3 class="lesson-h">Try it yourself</h3>
 <ul><li>Open Google Docs in your browser and upload one Word file. Let Docs convert it.</li><li>Check the headings, tables, pictures and page breaks.</li><li>Upload one Excel file to Sheets. Check the formulas, charts and any named ranges.</li><li>Keep your original files. Don't delete them.</li><li>Use the Google versions for one week of real work.</li><li>Only then decide about the Microsoft subscription.</li></ul>
 <p>Expect a few changes: some formatting may shift, and some formulas or charts may behave differently. Note each one on Sheet 3. If a change breaks a document you need, skip the swap for that job.</p>
+<p>Apps change their buttons from time to time. If your screen looks different, look for the nearest match, or write to connect.nanolearn@gmail.com and we'll update this lesson.</p>
 <h3 class="lesson-h">The rule</h3>
 <div class="nl-rule"><p><strong>Test for a week before you cancel.</strong></p><p>Keep the originals until you're sure.</p></div>
 <h3 class="lesson-h">Real examples</h3>
@@ -960,9 +972,10 @@ insert into public.course_modules(course_slug, module_no, title, minutes, body_h
 <p>Your weekly team call has five people and usually runs 50 minutes. Does it fit Meet's free plan?</p>
 <ul><li>A. Yes, it's under 60 minutes.</li><li>B. No, group calls aren't free.</li></ul>
 <details class="nl-answer"><summary>See the answer</summary><p><strong>Answer:</strong> A. Yes, it's under 60 minutes.</p><p>Yes, on time it fits. Test it once with five people to be sure about numbers.</p></details>
-<h3 class="lesson-h">Try it on screen</h3>
+<h3 class="lesson-h">Try it yourself</h3>
 <ul><li>Go to meet.google.com and create a new meeting link.</li><li>Copy the link and send it to a friend or helper.</li><li>Join from your phone or a second device and test sound and video.</li><li>Once it works for a real meeting, cancel Zoom Pro.</li></ul>
 <p>For one host on Zoom's yearly billing, the saving is 14.16 × 12 = $169.92 a year. On monthly billing it's 16.99 × 12 = $203.88. Multiply by the number of people who pay for Pro.</p>
+<p>Apps change their buttons from time to time. If your screen looks different, look for the nearest match, or write to connect.nanolearn@gmail.com and we'll update this lesson.</p>
 <h3 class="lesson-h">The rule</h3>
 <div class="nl-rule"><p><strong>Time your last ten meetings before you decide.</strong></p><p>Under 60 minutes, Meet fits. Over, split it or keep Zoom for that day.</p></div>
 <h3 class="lesson-h">Real examples</h3>
