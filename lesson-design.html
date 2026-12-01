@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson design preview | NanoLearn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Noto+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<meta name="robots" content="noindex">
+</head>
+<body data-page="lessonDesign" class="design-notes-on">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><img src="assets/nanolearn-logo.svg" alt="NanoLearn home" height="40"></a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="my-courses.html" aria-current="page">My courses</a></li>
+        <li><a href="devices.html">Devices</a></li>
+        <li><a href="receipts.html">Receipts</a></li>
+        <li><a href="help.html">Help</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="lx">
+  <div class="lx-bar">
+    <div class="container lx-bar-in">
+      <p class="lx-course">Your Gemini, Your Day</p>
+      <p class="lx-step">Module 1 of 6</p>
+      <div class="lx-track" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="lx-fill"></span></div>
+      <p class="lx-left" id="lx-left">10 min left</p>
+      <label class="lx-notes-toggle"><input type="checkbox" id="lx-notes" checked> Show design notes</label>
+    </div>
+  </div>
+
+  <div class="container lx-flow">
+
+    <section class="lx-block lx-hook" data-note="1. HOOK VIDEO, 20 to 40 seconds. A real person, a real problem, ends on a question. Plays first, muted autoplay with captions.">
+      <div class="lx-media lx-video" role="img" aria-label="Hook video placeholder">
+        <p class="lx-media-label">Short video, 30 seconds</p>
+        <p class="lx-media-script">Sunita, 9:40 am. Shop opens in 20 minutes. Twelve things in her head, no list. "Where do I even start?"</p>
+      </div>
+      <h1>Your first chat with Gemini, and the one rule that keeps you safe</h1>
+    </section>
+
+    <section class="lx-block lx-promise" data-note="2. PROMISE PLACARD. One sentence: what you can do in 10 minutes. Same position in every module.">
+      <p class="lx-promise-k">In the next 10 minutes</p>
+      <p class="lx-promise-t">You will open Gemini, get a real to-do list for your morning, and know the one check every reply needs.</p>
+    </section>
+
+    <section class="lx-block lx-beat" data-note="3. TEACH BEAT 1 of 3: SLIDE + VOICEOVER, 60 to 90 seconds. One idea per slide. Voiceover plays with the slide; captions underneath; transcript expands below.">
+      <div class="lx-slide">
+        <p class="lx-slide-n">1</p>
+        <div><p class="lx-slide-h">Gemini writes. You decide.</p><p class="lx-slide-b">It is an assistant, not a search engine and not a person. It can be wrong.</p></div>
+      </div>
+      <div class="lx-audio" role="group" aria-label="Voiceover">
+        <button class="lx-play" type="button" aria-label="Play voiceover">&#9654;</button>
+        <div class="lx-wave" aria-hidden="true"></div><span class="lx-dur">1:10</span>
+      </div>
+      <details class="lx-transcript"><summary>Read the voiceover</summary><p>Gemini is an AI assistant. You type a request, it writes a reply. It is not a search engine, which only lists links, and it is not a person. It can make mistakes, so in every module you will check its work.</p></details>
+    </section>
+
+    <section class="lx-block lx-tap" data-note="4. QUICK TAP, 10 seconds. One question right after the idea, instant feedback. Keeps attention; not scored.">
+      <p class="lx-tap-q">Gemini gives you a list. What do you do first?</p>
+      <div class="lx-choices" data-answer="b">
+        <button type="button" data-v="a">Copy it and start</button>
+        <button type="button" data-v="b">Check it against my real day</button>
+        <button type="button" data-v="c">Ask a colleague</button>
+      </div>
+      <p class="lx-feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="lx-block lx-beat" data-note="5. TEACH BEAT 2 of 3: SCREEN-RECORDING VIDEO, 60 to 90 seconds. Real clicks on the real tool, with arrows and zoom. Voiceover is part of the video.">
+      <div class="lx-media lx-video lx-screen" role="img" aria-label="Screen recording placeholder">
+        <p class="lx-media-label">Screen recording, 1 minute</p>
+        <p class="lx-media-script">gemini.google.com &rarr; the text box &rarr; type the prompt &rarr; Submit &rarr; read the reply</p>
+      </div>
+      <ol class="lx-steps">
+        <li>Open <strong>gemini.google.com</strong> in your browser.</li>
+        <li>Type your request in the box at the bottom. That request is called a prompt.</li>
+        <li>Click <strong>Submit</strong> and read the reply.</li>
+      </ol>
+    </section>
+
+    <section class="lx-block lx-rule" data-note="6. RULE PLACARD. The one line to remember. Large, quiet, can be saved as an image and shared (brings new learners).">
+      <p class="lx-rule-t">Treat every reply as a first draft.</p>
+      <p class="lx-rule-s">Check names, numbers, dates, and anything you send to someone else.</p>
+      <button class="lx-save" type="button">Save this card</button>
+    </section>
+
+    <section class="lx-block lx-example" data-note="7. WORKED EXAMPLE, BEFORE / AFTER. A named person, their job, what they typed, what changed. Toggle shows the difference.">
+      <p class="lx-who"><span class="lx-avatar" aria-hidden="true">S</span> Sunita, runs a stationery shop</p>
+      <div class="lx-ba" role="tablist" aria-label="Before or after">
+        <button type="button" role="tab" aria-selected="true" data-p="before">Gemini's list</button>
+        <button type="button" role="tab" aria-selected="false" data-p="after">After Sunita checked it</button>
+      </div>
+      <ol class="lx-list" data-panel="before"><li>Open the shutter and switch on the lights</li><li>Count the cash drawer</li><li>Pack online orders</li><li>Restock pens and notebooks</li><li>Check the delivery from the supplier</li></ol>
+      <ol class="lx-list" data-panel="after" hidden><li>Open the shutter and switch on the lights</li><li>Count the cash drawer</li><li><s>Pack online orders</s> <em>she has no online orders</em></li><li>Restock pens and notebooks</li><li>Check the delivery from the supplier</li></ol>
+      <p class="lx-more">Two more examples: <button type="button" class="lx-link">Tom, a student</button> <button type="button" class="lx-link">Joe, a plumber</button></p>
+    </section>
+
+    <section class="lx-block lx-mistake" data-note="8. MISTAKE PLACARD. The one error most beginners make, and the fix. Amber, never red.">
+      <p class="lx-mistake-h">Common mistake</p>
+      <p>Asking something huge first, like "plan my whole business". Start with a short task you can check in a minute.</p>
+    </section>
+
+    <section class="lx-block lx-do" data-note="9. DO IT NOW. The exercise on the learner's own work, with a soft timer and the worksheet. Ticking 'I did it' moves the progress bar.">
+      <h2>Your turn, 3 minutes</h2>
+      <p>Ask Gemini for five tasks you do before lunch. Cross out any that do not fit your day.</p>
+      <pre class="lx-prompt">I work as a ______. List five tasks I should finish before lunch, in order.</pre>
+      <div class="lx-do-row">
+        <button class="btn btn-secondary" type="button" id="lx-copy">Copy this prompt</button>
+        <button class="btn btn-secondary" type="button" id="lx-timer">Start 3-minute timer</button>
+        <a class="btn btn-secondary" href="#">Worksheet (PDF)</a>
+      </div>
+      <label class="check lx-did"><input type="checkbox" id="lx-did"> I did it: I kept <input type="number" min="0" max="5" class="lx-num" aria-label="How many tasks you kept"> of 5 tasks</label>
+    </section>
+
+    <section class="lx-block lx-check" data-note="10. CHECK QUESTION. The module's check, with the reason shown after answering. Needed to mark the module done.">
+      <p class="lx-tap-q">What should you do with a Gemini reply before you act on it?</p>
+      <div class="lx-choices" data-answer="c">
+        <button type="button" data-v="a">Nothing, Gemini is always right</button>
+        <button type="button" data-v="b">Send it straight to my customer</button>
+        <button type="button" data-v="c">Check names, numbers and dates first</button>
+      </div>
+      <p class="lx-feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="lx-block lx-wrap" data-note="11. WRAP AND NEXT-UP TEASER. One-line recap, progress toward the certificate, and a cliffhanger for the next module. Ends every module.">
+      <p class="lx-done-badge" aria-hidden="true">&#10003;</p>
+      <h2>Module 1 done</h2>
+      <p>You opened Gemini, got a real list, and checked it. 1 of 6 modules towards your certificate.</p>
+      <div class="lx-next">
+        <p class="lx-next-k">Next, 12 minutes</p>
+        <p class="lx-next-t">The same request, written two ways. One gets you a vague list. The other gets you a plan you can use. What is the difference?</p>
+        <a class="btn btn-gold" href="#">Start Module 2</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p class="zyps-badge"><img src="assets/zypsapp-logo.png" alt="Zypsapp logo" height="40"> NanoLearn is a Zypsapp product.</p>
+    <p>Grievance officer: Manish. Email: connect.nanolearn@gmail.com</p>
+    <p>NanoLearn is operated by Quality Group. GSTIN 02ANVPS6047B1ZW.</p>
+    <p><a href="help.html#refund-policy">Refund policy</a> &middot; <a href="help.html">Help</a> &middot; <a href="privacy.html">Privacy notice</a> &middot; <a href="terms.html">Terms and disclaimers</a></p>
+  </div>
+</footer><script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  $("#lx-notes").addEventListener("change", function (e) { document.body.classList.toggle("design-notes-on", e.target.checked); });
+  // Progress follows scrolling through the blocks.
+  var blocks = Array.prototype.slice.call(document.querySelectorAll(".lx-block"));
+  function progress() {
+    var seen = blocks.filter(function (b) { return b.getBoundingClientRect().top < window.innerHeight * 0.6; }).length;
+    var pct = Math.round(100 * seen / blocks.length);
+    $("#lx-fill").style.width = pct + "%"; $(".lx-track").setAttribute("aria-valuenow", pct);
+    $("#lx-left").textContent = pct >= 100 ? "Done" : Math.max(1, Math.round(10 * (1 - pct / 100))) + " min left";
+  }
+  window.addEventListener("scroll", progress, { passive: true }); progress();
+  // Quick taps and the check question: instant feedback.
+  document.querySelectorAll(".lx-choices").forEach(function (box) {
+    var fb = box.parentNode.querySelector(".lx-feedback");
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      box.querySelectorAll("button").forEach(function (x) { x.classList.remove("ok", "no"); });
+      var right = b.dataset.v === box.dataset.answer;
+      b.classList.add(right ? "ok" : "no");
+      fb.textContent = right ? "Right. A reply is a first draft until you have checked it." : "Not quite. Gemini can make mistakes, so check it against your real day first.";
+    });
+  });
+  // Before / after toggle.
+  document.querySelectorAll(".lx-ba button").forEach(function (t) {
+    t.addEventListener("click", function () {
+      var ex = t.closest(".lx-example");
+      ex.querySelectorAll(".lx-ba button").forEach(function (x) { x.setAttribute("aria-selected", x === t ? "true" : "false"); });
+      ex.querySelectorAll("[data-panel]").forEach(function (p) { p.hidden = p.dataset.panel !== t.dataset.p; });
+    });
+  });
+  $("#lx-copy").addEventListener("click", function () { if (navigator.clipboard) navigator.clipboard.writeText($(".lx-prompt").textContent); this.textContent = "Copied"; });
+  $("#lx-timer").addEventListener("click", function () {
+    var b = this, s = 180; b.disabled = true;
+    var t = setInterval(function () { s--; b.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); if (s <= 0) { clearInterval(t); b.textContent = "Time is up"; } }, 1000);
+  });
+})();
+</script>
+
+</body>
+</html>
